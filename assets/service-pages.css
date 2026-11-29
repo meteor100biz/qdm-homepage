@@ -35,3 +35,13 @@
 .service-thumbnails[hidden]{display:none}
 .service-thumbnails img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#edf2f8;border:1px solid var(--line);border-radius:9px}
 @media(max-width:900px){.service-intro{grid-template-columns:1fr;gap:24px}}
+
+.service-related-group+.service-related-group{margin-top:32px}
+.service-related-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 16px}
+.service-related-heading h3{margin:0;color:#0b234b;font-size:21px}
+.service-related-heading>a{color:var(--blue2);font-size:14px;font-weight:800;text-underline-offset:3px}
+.service-related-heading>a:is(:hover,:focus-visible){text-decoration:underline}
+.related-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:5px}
+.related-meta time{color:var(--muted);font-size:12px}
+.related-grid .related-empty{grid-column:1/-1;margin:0;padding:22px;border:1px dashed var(--line);border-radius:12px;background:#f8fafc;color:var(--muted);font-size:14px}
+@media(max-width:520px){.service-related-heading{flex-wrap:wrap;gap:6px}.service-related-heading h3{font-size:19px}}

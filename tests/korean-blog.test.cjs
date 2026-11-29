@@ -6,10 +6,10 @@ const legacyPosts=JSON.parse(read('data/blog-posts.json')).filter(post=>post.typ
 function editor(editorFile='local-admin/blog-admin.html'){
   const elements=new Map();
   const get=id=>{if(!elements.has(id))elements.set(id,{value:'',checked:true,style:{},files:[],addEventListener(){},reset(){},closest(){return{};},querySelectorAll(){return[];}});return elements.get(id);};
-  const files=new Map([['data/blog-posts.json',JSON.stringify(legacyPosts)],['data/portfolios.json',read('data/portfolios.json')],['data/site-settings.json',read('data/site-settings.json')],['sitemap.xml',read('sitemap.xml')]]);
+  const files=new Map([['data/blog-posts.json',JSON.stringify(legacyPosts)],['data/ja/blog-posts.json','[]'],['data/portfolios.json',read('data/portfolios.json')],['data/ja/portfolios.json',read('data/ja/portfolios.json')],['data/site-settings.json',read('data/site-settings.json')],['sitemap.xml',read('sitemap.xml')]]);
   const removals=[];
   const directory=(prefix='')=>({async getDirectoryHandle(name){return directory(prefix+name+'/');},async getFileHandle(name){const p=prefix+name;return{async getFile(){if(!files.has(p))throw new Error('missing '+p);return{text:async()=>files.get(p)};},async createWritable(){return{async write(blob){files.set(p,await blob.text());},async close(){}};}};},async removeEntry(name,{recursive}={}){const p=prefix+name;removals.push(p);for(const key of files.keys())if(key===p||(recursive&&key.startsWith(p+'/')))files.delete(key);}});
-  const context=vm.createContext({document:{getElementById:get,querySelector:()=>({}),querySelectorAll:()=>[]},QdmAdminStorage:{loadSavedRoot:async()=>null},Blob,URL,console,confirm:()=>true});
+  const context=vm.createContext({document:{getElementById:get,querySelector:()=>({}),querySelectorAll:()=>[]},QdmAdminStorage:{loadSavedRoot:async()=>null},Blob,URL,URLSearchParams,console,confirm:()=>true});
   vm.runInContext(read('local-admin/admin-layout.js'),context);
   const scripts=[...read(editorFile).matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)];
   vm.runInContext(scripts.at(-1)[1],context);
@@ -91,4 +91,18 @@ test('home shows four latest featured posts; archive retains all published posts
   vm.runInContext('renderBlog(posts);renderBlogList(posts)',context);
   assert.equal((home.innerHTML.match(/class="blog-card"/g)||[]).length,4);assert.equal((list.innerHTML.match(/class="blog-card"/g)||[]).length,9);
   assert.doesNotMatch(home.innerHTML,/자체 글 5|자체 글 4/);assert.match(list.innerHTML,/자체 글 5/);assert.match(list.innerHTML,/네이버 블로그/);
+});
+test('Japanese copied draft can be translated, saved, published and unpublished without losing its source link',async()=>{
+  const e=editor('local-admin/ja-blog-admin.html');await e.load();
+  e.run('state.posts=[{title:"한국어 원문",slug:"copied-draft",category:"analysis",categoryLabel:"構造解析",summary:"원문 요약",image:"/ja/blog/copied-draft/main.png",url:"/ja/blog/copied-draft/",published:false,featured:false,sourceKoreanUrl:"/blog/original/",sections:[{...blankSection(),heading:"소제목",body:"본문"}]}];selectPost(0)');
+  assert.equal(e.get('previewBtn').hidden,true);assert.equal(e.get('published').checked,false);
+  e.get('title').value='翻訳した記事';e.get('summary').value='日本語の要約';await e.run('save({preventDefault(){}})');
+  assert.ok(!e.files.has('ja/blog/copied-draft/index.html'));assert.doesNotMatch(e.files.get('sitemap.xml'),/\/ja\/blog\/copied-draft\//);
+  assert.equal(JSON.parse(e.files.get('data/ja/blog-posts.json'))[0].sourceKoreanUrl,'/blog/original/');
+  e.get('published').checked=true;await e.run('save({preventDefault(){}})');
+  assert.match(e.files.get('ja/blog/copied-draft/index.html'),/<html lang="ja">/);assert.match(e.files.get('ja/blog/copied-draft/index.html'),/翻訳した記事/);assert.match(e.files.get('sitemap.xml'),/\/ja\/blog\/copied-draft\//);
+  e.get('published').checked=false;await e.run('save({preventDefault(){}})');
+  assert.ok(!e.files.has('ja/blog/copied-draft/index.html'));assert.equal(e.get('previewBtn').hidden,true);
+  assert.equal(JSON.parse(e.files.get('data/ja/blog-posts.json'))[0].sourceKoreanUrl,'/blog/original/');
+  await e.run('deletePost()');assert.equal(JSON.parse(e.files.get('data/ja/blog-posts.json')).length,0);
 });

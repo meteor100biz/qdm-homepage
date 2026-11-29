@@ -67,17 +67,19 @@
   const groupedCopy = isJapanese ? {
     full: "プレス金型設計・薄板成形解析・構造解析・製品設計",
     legacyFull: "製品設計・構造解析・薄板成形解析・プレス金型設計",
-    mechanical: "製品・機械設計・構造・熱解析",
+    mechanical: "製品・機械設計",
+    analysis: "構造・熱解析",
     separator: "・",
     press: "プレス金型設計"
   } : {
     full: "프레스금형설계.박판성형해석.구조해석.제품설계",
     legacyFull: "제품설계.구조해석.박판성형해석.프레스금형설계",
-    mechanical: "제품·기계설계 . 구조·열해석",
+    mechanical: "제품·기계설계",
+    analysis: "구조·열해석",
     separator: " . ",
     press: "프레스금형설계"
   };
-  const groupedMarkup = `<span class="qdm-service-group mechanical">${groupedCopy.mechanical}</span><span class="qdm-service-separator">${groupedCopy.separator}</span><span class="qdm-service-group press">${groupedCopy.press}</span>`;
+  const groupedMarkup = `<span class="qdm-service-group mechanical">${groupedCopy.mechanical}</span><span class="qdm-service-separator">${groupedCopy.separator}</span><span class="qdm-service-group analysis">${groupedCopy.analysis}</span><span class="qdm-service-separator">${groupedCopy.separator}</span><span class="qdm-service-group press">${groupedCopy.press}</span>`;
   document.querySelectorAll(".tagline").forEach((tagline) => {
     const firstLine = (tagline.childNodes[0]?.textContent || "").trim();
     if (firstLine !== groupedCopy.full && firstLine !== groupedCopy.legacyFull) return;
@@ -184,7 +186,7 @@
     notice.querySelector("button").addEventListener("click", () => { localStorage.setItem("qdm-language", "ko"); notice.remove(); });
   }
   const style = document.createElement("style");
-  style.textContent = `.topbar .nav{gap:16px}.topbar .brand{min-width:0;gap:12px}.topbar .tagline{flex:0 0 auto;white-space:nowrap;font-size:12px;line-height:1.35}.topbar .menu{flex:0 0 auto;gap:18px;flex-wrap:nowrap;white-space:nowrap}.topbar .menu>a{flex:0 0 auto;white-space:nowrap}.qdm-service-group.mechanical{color:#174f87}.qdm-service-group.press{color:#91551c}.qdm-service-separator{color:#64748b}.footer .qdm-service-group.mechanical{color:#8eb8ff}.footer .qdm-service-group.press{color:#f0b46c}.footer .qdm-service-separator{color:#94a3b8}.language-switch{display:inline-flex;flex:0 0 auto;align-items:center;gap:5px;padding:6px 9px;border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#64748b;font-size:12px;font-weight:800;white-space:nowrap}.language-switch a{color:#64748b}.language-switch a.active{color:#06306f}.language-switch a:hover{text-decoration:underline}html[lang="ja"] .topbar .nav{gap:12px}html[lang="ja"] .topbar .brand{gap:11px}html[lang="ja"] .topbar .tagline{font-size:12px;line-height:1.28}html[lang="ja"] .topbar .menu{gap:10px;font-size:15px}html[lang="ja"] .topbar .phone{padding:8px 12px;font-size:12px}html[lang="ja"] .language-switch{padding:5px 7px;font-size:11px}.language-notice{position:fixed;right:22px;bottom:22px;z-index:50;display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid #c7d7fe;border-radius:12px;background:#fff;color:#172033;box-shadow:0 16px 40px rgba(15,35,68,.2);font-weight:800}.language-notice a{padding:8px 12px;border-radius:7px;background:#06306f;color:#fff}.language-notice button{border:0;background:transparent;color:#64748b;font-size:22px;cursor:pointer}@media(min-width:1101px) and (max-width:1240px){html[lang="ja"] .topbar .tagline{font-size:11px}html[lang="ja"] .topbar .menu{gap:8px;font-size:14px}}@media(min-width:721px) and (max-width:1100px){.topbar .nav{gap:12px}.topbar .menu{gap:14px}.topbar .tagline{display:none}.topbar .phone{display:none}html[lang="ja"] .topbar .menu{gap:11px;font-size:13px}}@media(max-width:720px){.topbar .menu{flex-wrap:nowrap;justify-content:flex-end}.language-switch{padding:5px 7px}.language-notice{left:14px;right:14px;bottom:14px;justify-content:center;flex-wrap:wrap}}`;
+  style.textContent = `.topbar .nav{gap:16px}.topbar .brand{min-width:0;gap:12px}.topbar .tagline{flex:0 0 auto;white-space:nowrap;font-size:12px;line-height:1.35}.topbar .menu{flex:0 0 auto;gap:18px;flex-wrap:nowrap;white-space:nowrap}.topbar .menu>a{flex:0 0 auto;white-space:nowrap}.qdm-service-group.mechanical{color:#174f87}.qdm-service-group.analysis{color:var(--analysis-color)}.qdm-service-group.press{color:#91551c}.qdm-service-separator{color:#64748b}.footer .qdm-service-group.mechanical{color:#8eb8ff}.footer .qdm-service-group.analysis{color:#8fd4ce}.footer .qdm-service-group.press{color:#f0b46c}.footer .qdm-service-separator{color:#94a3b8}.language-switch{display:inline-flex;flex:0 0 auto;align-items:center;gap:5px;padding:6px 9px;border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#64748b;font-size:12px;font-weight:800;white-space:nowrap}.language-switch a{color:#64748b}.language-switch a.active{color:#06306f}.language-switch a:hover{text-decoration:underline}html[lang="ja"] .topbar .nav{gap:12px}html[lang="ja"] .topbar .brand{gap:11px}html[lang="ja"] .topbar .tagline{font-size:12px;line-height:1.28}html[lang="ja"] .topbar .menu{gap:10px;font-size:15px}html[lang="ja"] .topbar .phone{padding:8px 12px;font-size:12px}html[lang="ja"] .language-switch{padding:5px 7px;font-size:11px}.language-notice{position:fixed;right:22px;bottom:22px;z-index:50;display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid #c7d7fe;border-radius:12px;background:#fff;color:#172033;box-shadow:0 16px 40px rgba(15,35,68,.2);font-weight:800}.language-notice a{padding:8px 12px;border-radius:7px;background:#06306f;color:#fff}.language-notice button{border:0;background:transparent;color:#64748b;font-size:22px;cursor:pointer}@media(min-width:1101px) and (max-width:1240px){html[lang="ja"] .topbar .tagline{font-size:11px}html[lang="ja"] .topbar .menu{gap:8px;font-size:14px}}@media(min-width:721px) and (max-width:1100px){.topbar .nav{gap:12px}.topbar .menu{gap:14px}.topbar .tagline{display:none}.topbar .phone{display:none}html[lang="ja"] .topbar .menu{gap:11px;font-size:13px}}@media(max-width:720px){.topbar .menu{flex-wrap:nowrap;justify-content:flex-end}.language-switch{padding:5px 7px}.language-notice{left:14px;right:14px;bottom:14px;justify-content:center;flex-wrap:wrap}}`;
   if (!isJapanese) style.textContent += `.topbar .tagline{font-size:11px}`;
   document.head.appendChild(style);
   const dropdownStyle = document.createElement("style");

@@ -122,26 +122,42 @@ function renderServiceOverview(projects){
   gallery.replaceChildren(...images);
   gallery.hidden=!images.length;
 }
-function renderServiceRelatedProjects(posts){
-  const grid=document.querySelector('.related-grid');
+function serviceRelatedCategories(pathname=location.pathname){
+  const service=pathname.match(/\/services\/([^/]+)\/?(?:index\.html)?$/)?.[1];
+  return {'press-die-design':['press-die','forming'],'sheet-metal-forming-analysis':['forming'],'structural-analysis':['analysis'],'product-design':['mechanical','reverse']}[service]||[];
+}
+function serviceRelatedItems(posts,type,pathname=location.pathname){
+  const categories=serviceRelatedCategories(pathname);
+  const filtered=posts.filter(item=>item.published!==false&&categories.includes(item.category));
+  return (type==='blog'?publishedBlogs(filtered):filtered.sort((a,b)=>(b.order||0)-(a.order||0))).slice(0,2);
+}
+function serviceRelatedCard(item,type){
+  const url=/^(?:https?:)?\//.test(item.url||'')?item.url:`/${item.url||''}`;
+  const image=/^(?:https?:)?\//.test(item.image||'')?item.image:`/${item.image||''}`;
+  const external=/^https?:\/\//.test(url);
+  const label=item.categoryLabel||item.categoryName||item.category||'';
+  const date=type==='blog'?blogDate(item.publishedAt):'';
+  const action=type==='blog'?(qdmJapanese?'記事を読む':'글 보기'):(qdmJapanese?'実績を見る':'포트폴리오 보기');
+  return `<a class="related-card" href="${blogEscape(url)}"${external?' target="_blank" rel="noopener"':''}><div class="related-image" style="background-image:url('${blogEscape(image.replaceAll("'","%27"))}')"></div><div class="related-body"><div class="related-meta"><span class="badge">${blogEscape(label)}</span>${date?`<time datetime="${blogEscape(item.publishedAt)}">${blogEscape(date)}</time>`:''}</div><h3>${blogEscape(item.title)}</h3><p>${blogEscape(item.summary||item.description||'')}</p><span class="more">${action}</span></div></a>`;
+}
+function renderServiceRelatedContent(posts,type){
+  const grid=document.querySelector(`[data-related-type="${type}"]`);
   if(!grid)return;
-  const service=location.pathname.match(/\/services\/([^/]+)\/?(?:index\.html)?$/)?.[1];
-  const categories={'press-die-design':'press-die','sheet-metal-forming-analysis':'forming','structural-analysis':'analysis','product-design':'mechanical'};
-  const category=categories[service];
-  if(!category)return;
-  const categoryProjects=publishedPortfolios(posts).filter(item=>item.category===category).sort((a,b)=>(b.order||0)-(a.order||0));
-  renderServiceOverview(categoryProjects);
-  const projects=categoryProjects.slice(0,2);
-  const items=projects.map(item=>{
-    const link=document.createElement('a');link.className='related-card';
-    link.href=/^(?:https?:)?\//.test(item.url||'')?item.url:`/${item.url||''}`;
-    const image=/^(?:https?:)?\//.test(item.image||'')?item.image:`/${item.image||''}`;
-    const label=item.categoryLabel||item.categoryName||item.category||'';
-    link.innerHTML=`<div class="related-image" style="background-image:url('${image}')"></div><div class="related-body"><span class="badge">${label}</span><h3>${item.title}</h3><p>${item.summary||item.description||''}</p><span class="more">${qdmJapanese?'実績を見る →':'프로젝트 보기 →'}</span></div>`;
-    return link;
-  });
-  while(items.length<2){const empty=document.createElement('div');empty.className='related-card related-card-empty';empty.setAttribute('aria-hidden','true');empty.innerHTML='<div class="related-image"></div><div class="related-body"></div>';items.push(empty);}
-  grid.replaceChildren(...items);
+  const items=serviceRelatedItems(posts,type);
+  const empty=type==='blog'?(qdmJapanese?'この分野の公開記事はまだありません。':'이 분야의 공개 기술블로그가 아직 없습니다.'):(qdmJapanese?'この分野の公開実績はまだありません。':'이 분야의 공개 포트폴리오가 아직 없습니다.');
+  grid.innerHTML=items.map(item=>serviceRelatedCard(item,type)).join('')||`<p class="related-empty">${empty}</p>`;
+  grid.classList.add('is-ready');
+}
+function renderServiceRelatedProjects(posts){
+  if(!document.querySelector('[data-related-type="portfolio"]'))return;
+  const categories=serviceRelatedCategories();
+  renderServiceOverview(publishedPortfolios(posts).filter(item=>categories.includes(item.category)).sort((a,b)=>(b.order||0)-(a.order||0)));
+  renderServiceRelatedContent(posts,'portfolio');
+}
+function serviceRelatedLoadError(type){
+  const grid=document.querySelector(`[data-related-type="${type}"]`);
+  if(!grid)return;
+  grid.innerHTML=`<p class="related-empty">${qdmJapanese?'読み込めませんでした。再読み込みしてください。':'자료를 불러오지 못했습니다. 새로고침해 주세요.'}</p>`;
   grid.classList.add('is-ready');
 }
 function updatePortfolioIntro(category='all'){const el=document.getElementById('portfolioHeroDesc');if(el)el.textContent=qdmText.descriptions[category]||qdmText.descriptions.all;}
@@ -265,10 +281,10 @@ initKoreanServiceDirectory();
 initHeroSlider();
 initOverseasTrade();
 initAboutExperience();
-fetch(`${qdmDataBase}/blog-posts.json`,{cache:'no-store'}).then(r=>r.json()).then(posts=>{renderBlog(posts);renderBlogList(posts);}).catch(()=>{const list=document.getElementById('blogList');if(list)list.textContent=qdmJapanese?'記事を読み込めませんでした。再読み込みしてください。':'기술자료를 불러오지 못했습니다. 새로고침해 주세요.';});
-fetch(`${qdmDataBase}/portfolios.json`,{cache:'no-store'}).then(r=>r.json()).then(posts=>{
+fetch(`${qdmDataBase}/blog-posts.json`,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('blog data');return r.json();}).then(posts=>{renderBlog(posts);renderBlogList(posts);renderServiceRelatedContent(posts,'blog');}).catch(()=>{serviceRelatedLoadError('blog');const list=document.getElementById('blogList');if(list)list.textContent=qdmJapanese?'記事を読み込めませんでした。再読み込みしてください。':'기술자료를 불러오지 못했습니다. 새로고침해 주세요.';});
+fetch(`${qdmDataBase}/portfolios.json`,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('portfolio data');return r.json();}).then(posts=>{
   renderHomePortfolioPreviews(posts);
   renderServiceRelatedProjects(posts);
   const params=new URLSearchParams(location.search);const init=params.get('category')||'all';updatePortfolioIntro(init);renderPortfolioList(posts,init);
   document.querySelectorAll('#portfolioTabs .tab').forEach(btn=>{if(btn.dataset.category===init){document.querySelectorAll('#portfolioTabs .tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}btn.addEventListener('click',()=>{document.querySelectorAll('#portfolioTabs .tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');updatePortfolioIntro(btn.dataset.category);renderPortfolioList(posts,btn.dataset.category);});});
-}).catch(()=>{});
+}).catch(()=>{serviceRelatedLoadError('portfolio');});
