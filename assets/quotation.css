@@ -20,3 +20,11 @@ body:has(.pdf-preview-dialog[open]){overflow:hidden}.pdf-preview-dialog{width:ca
 @media(max-width:1320px){html[lang="ja"] .topbar .tagline{display:none}}
 
 .material-table th:last-child,.material-table td:last-child,.processing-table th:last-child,.processing-table td:last-child,.items-table th:last-child,.items-table td:last-child{width:118px;min-width:118px}.row-order-actions{display:flex;align-items:center;justify-content:center;gap:4px}.row-order-actions button{display:grid;width:30px;height:30px;place-items:center;padding:0;border:1px solid #c4d2e3;border-radius:7px;background:#f5f8fc;color:#23466f;font-size:15px;font-weight:900;line-height:1;cursor:pointer}.row-order-actions button:hover,.row-order-actions button:focus-visible{border-color:#6f98c8;background:#eaf3ff;outline:none}.row-order-actions button:disabled{border-color:#e1e7ef;background:#f8fafc;color:#b4bfcd;cursor:not-allowed}.row-order-actions .remove-item,.row-order-actions .remove-material,.row-order-actions .remove-processing{border-color:#f1cccc;background:#fff0f0;color:#b42318}.row-order-actions .remove-item:hover,.row-order-actions .remove-item:focus-visible,.row-order-actions .remove-material:hover,.row-order-actions .remove-material:focus-visible,.row-order-actions .remove-processing:hover,.row-order-actions .remove-processing:focus-visible{background:#ffe2e2}.die-type-other[hidden]{display:none}
+
+/* Recommended quotation defaults */
+.recommendation-note{margin:8px 0 12px;color:#60738b;font-size:13px;line-height:1.6}
+.material-table .material-price,.processing-table .processing-rate{color:#172b46}
+.material-table input.is-recommended,.processing-table input.is-recommended{color:#7b8798}
+.material-table tbody tr:nth-child(odd)>td,.processing-table tbody tr:nth-child(odd)>td{background:#fff}
+.material-table tbody tr:nth-child(even)>td,.processing-table tbody tr:nth-child(even)>td{background:#f3f7fc}
+.material-table tbody tr:focus-within>td:first-child,.processing-table tbody tr:focus-within>td:first-child{box-shadow:inset 3px 0 #7ca5d4;color:#244f81}

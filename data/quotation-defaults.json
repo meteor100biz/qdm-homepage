@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "currency": "KRW",
+  "updatedAt": "2026-12-11T20:03:01.912Z",
+  "materials": [
+    {
+      "grade": "S45C",
+      "unitPrice": 1950
+    },
+    {
+      "grade": "SKD11",
+      "unitPrice": 6900
+    },
+    {
+      "grade": "STD11",
+      "unitPrice": 6900
+    },
+    {
+      "grade": "SB41P",
+      "unitPrice": 1850
+    }
+  ],
+  "processing": [
+    {
+      "group": "machining",
+      "name": "밀링",
+      "method": "hour",
+      "rate": 45000
+    },
+    {
+      "group": "machining",
+      "name": "드릴링",
+      "method": "hour",
+      "rate": 30000
+    },
+    {
+      "group": "machining",
+      "name": "선반",
+      "method": "hour",
+      "rate": 40000
+    },
+    {
+      "group": "machining",
+      "name": "성형연마",
+      "method": "hour",
+      "rate": 55000
+    },
+    {
+      "group": "machining",
+      "name": "콘타",
+      "method": "hour",
+      "rate": 30000
+    },
+    {
+      "group": "machining",
+      "name": "사상",
+      "method": "hour",
+      "rate": 40000
+    },
+    {
+      "group": "heat",
+      "name": "열처리",
+      "method": "weight",
+      "rate": 0
+    },
+    {
+      "group": "heat",
+      "name": "열처리",
+      "method": "hour",
+      "rate": 65000
+    },
+    {
+      "group": "edm",
+      "name": "와이어 가공",
+      "method": "hour",
+      "rate": 60000
+    },
+    {
+      "group": "edm",
+      "name": "방전가공(EDM)",
+      "method": "hour",
+      "rate": 70000
+    }
+  ]
+}

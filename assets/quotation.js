@@ -15,6 +15,8 @@
   const savedQuotes = document.getElementById("savedQuotes");
   let currentId = crypto.randomUUID();
   let saveTimer;
+  let recommendationConfig = null;
+  let recommendationLoadFailed = false;
   const requestedLocale = new URLSearchParams(location.search).get("lang") || (document.documentElement.lang.toLowerCase().startsWith("ja") ? "ja" : "ko");
   const initialLocale = ["ko", "ja", "en"].includes(requestedLocale) ? requestedLocale : "ko";
   const CURRENCY_BY_LOCALE = { ko: "KRW", ja: "JPY", en: "USD" };
@@ -85,19 +87,82 @@
   ];
   const MATERIAL_DENSITY = { S45C: 7.85, SKD11: 7.85, STD11: 7.85 };
   const DEFAULT_PROCESSING = [
-    { group: "machining", name: "밀링", method: "hour", qty: 0, rate: 45000 },
-    { group: "machining", name: "드릴링", method: "hour", qty: 0, rate: 30000 },
-    { group: "machining", name: "선반", method: "hour", qty: 0, rate: 40000 },
-    { group: "machining", name: "성형연마", method: "hour", qty: 0, rate: 55000 },
-    { group: "machining", name: "콘타", method: "hour", qty: 0, rate: 30000 },
-    { group: "machining", name: "사상", method: "hour", qty: 0, rate: 40000 },
-    { group: "heat", name: "열처리", method: "weight", qty: 0, rate: 0 },
-    { group: "edm", name: "와이어 가공", method: "hour", qty: 0, rate: 60000 },
-    { group: "edm", name: "방전가공(EDM)", method: "hour", qty: 0, rate: 70000 }
+    { group: "machining", name: "밀링", method: "hour", qty: 0 },
+    { group: "machining", name: "드릴링", method: "hour", qty: 0 },
+    { group: "machining", name: "선반", method: "hour", qty: 0 },
+    { group: "machining", name: "성형연마", method: "hour", qty: 0 },
+    { group: "machining", name: "콘타", method: "hour", qty: 0 },
+    { group: "machining", name: "사상", method: "hour", qty: 0 },
+    { group: "heat", name: "열처리", method: "weight", qty: 0 },
+    { group: "edm", name: "와이어 가공", method: "hour", qty: 0 },
+    { group: "edm", name: "방전가공(EDM)", method: "hour", qty: 0 }
   ];
 
   function defaultProcessing(currency = "KRW") {
-    return DEFAULT_PROCESSING.map(item => ({ ...item, id: crypto.randomUUID(), rate: currency === "KRW" ? item.rate : 0 }));
+    return DEFAULT_PROCESSING.map(item => ({ ...item, id: crypto.randomUUID(), rate: recommendedRate(item, currency) ?? 0, rateSource: "recommended" }));
+  }
+
+  async function loadRecommendations() {
+    const response = await fetch("/data/quotation-defaults.json", { cache: "no-store", signal: AbortSignal.timeout(8000) });
+    if (!response.ok) throw new Error("권장 단가를 불러오지 못했습니다.");
+    recommendationConfig = QdmQuotationDefaults.validate(await response.json());
+    recommendationLoadFailed = false;
+    return recommendationConfig;
+  }
+
+  function recommendedPrice(grade, currency = form.elements.currency?.value || "KRW") {
+    return QdmQuotationDefaults.materialPrice(recommendationConfig, grade, currency);
+  }
+
+  function recommendedRate(item, currency = form.elements.currency?.value || "KRW") {
+    return QdmQuotationDefaults.processingRate(recommendationConfig, { ...item, name: translatedKnown(item.name, PROCESS_NAME_TRANSLATIONS, "ko") }, currency);
+  }
+
+  function priceState(input, source) {
+    if (!input.dataset.priceInitialized) {
+      input.dataset.priceInitialized = "1";
+      const selectRecommended = () => { if (input.dataset.priceSource === "recommended") input.select(); };
+      input.addEventListener("focus", selectRecommended);
+      input.addEventListener("click", selectRecommended);
+    }
+    input.dataset.priceSource = source === "recommended" ? "recommended" : "custom";
+    input.classList.toggle("is-recommended", source === "recommended");
+    const locale = documentLocale();
+    input.title = source === "recommended" ? (locale === "ja" ? "推奨値です。未変更の場合はこの値で計算します。" : locale === "en" ? "Recommended value. Used in calculations until you edit it." : "권장값입니다. 수정하지 않으면 이 값으로 계산합니다.") : "";
+  }
+
+  function defaultMaterials(currency = form.elements.currency?.value || "KRW") {
+    return DEFAULT_MATERIALS.map(([name, grade]) => ({ id: crypto.randomUUID(), name, grade, x: 0, y: 0, t: 0, rawX: 0, rawY: 0, rawT: 0, qty: 1, unitPrice: recommendedPrice(grade, currency) ?? 0, unitPriceSource: "recommended" }));
+  }
+
+  async function restoreRecommendations(kind) {
+    const button = document.getElementById(kind === "material" ? "restoreMaterialPrices" : "restoreDefaultProcessing");
+    const note = document.getElementById(kind === "material" ? "materialRecommendationNote" : "processingRecommendationNote");
+    button.disabled = true;
+    try {
+      await loadRecommendations();
+      const locale = documentLocale();
+      if (form.elements.currency.value !== recommendationConfig.currency) {
+        note.textContent = locale === "ja" ? "推奨値はKRW基準です。外貨の単価は直接入力してください。" : locale === "en" ? "Recommendations are in KRW. Enter foreign-currency prices manually." : "권장값은 원화(KRW) 기준입니다. 외화 단가는 직접 입력해 주세요.";
+        return;
+      }
+      const warning = locale === "ja" ? "入力済みの単価・工賃が推奨値に置き換わります。続けますか？" : locale === "en" ? "Your current prices/rates will be replaced with recommended values. Continue?" : "현재 입력한 단가·임률이 권장값으로 교체됩니다. 계속하시겠습니까?";
+      if (!confirm(warning)) return;
+      let updated = 0;
+      const rows = kind === "material" ? materialsBody.rows : processingBody.rows;
+      for (const row of rows) {
+        const value = kind === "material" ? recommendedPrice(readMaterialRow(row).grade) : recommendedRate(readProcessingRow(row));
+        if (value === null) continue;
+        const input = row.querySelector(kind === "material" ? ".material-price" : ".processing-rate");
+        input.value = value;
+        priceState(input, "recommended");
+        updated++;
+      }
+      note.textContent = locale === "ja" ? `${updated}項目に推奨値を適用しました。未登録項目の入力値は維持します。` : locale === "en" ? `Updated ${updated} items. Prices for unlisted items are unchanged.` : `${updated}개 항목에 권장값을 적용했습니다. 등록되지 않은 항목의 입력값은 유지합니다.`;
+      changed();
+    } catch {
+      note.textContent = "권장값을 불러오지 못했습니다. 현재 입력값은 유지됩니다. 연결과 설정 파일을 확인해 주세요.";
+    } finally { button.disabled = false; }
   }
 
   function today(offsetDays = 0) {
@@ -121,7 +186,7 @@
       paymentTerms: "별도 협의", documentLocale, currency: CURRENCY_BY_LOCALE[documentLocale], marginRate: 0, showMargin: true, vatMode: "excluded", includeMaterialPage: true, includeProcessingPage: true, materialRoundingEnabled: false, materialRoundingUnit: 1000,
       notes: "- 제품 또는 금형 사양 변경에 따른 추가 비용은 별도 협의합니다.\n- 납기와 트라이 범위는 발주 전 최종 협의합니다.",
       items: DEFAULT_ITEMS.map(([name, description, qty, unit, price]) => ({ id: crypto.randomUUID(), name, description, qty, unit, price })),
-      materials: DEFAULT_MATERIALS.map(([name, grade]) => ({ id: crypto.randomUUID(), name, grade, x: 0, y: 0, t: 0, rawX: 0, rawY: 0, rawT: 0, qty: 1, unitPrice: 0 })),
+      materials: defaultMaterials(CURRENCY_BY_LOCALE[documentLocale]),
       processing: defaultProcessing(CURRENCY_BY_LOCALE[documentLocale])
     };
   }
@@ -225,8 +290,18 @@
       const suggested = suggestedRawDimensions(current);
       ["rawX", "rawY", "rawT"].forEach(field => { tr.querySelector(`[data-material-field="${field}"]`).value = suggested[field] || ""; });
     };
+    const priceInput = tr.querySelector(".material-price");
+    const priceSource = material.unitPriceSource || (Object.hasOwn(material, "unitPrice") ? "custom" : "recommended");
+    if (!Object.hasOwn(material, "unitPrice")) priceInput.value = recommendedPrice(material.grade) ?? "";
+    else priceInput.value = number(material.unitPrice);
+    priceState(priceInput, priceSource);
+    priceInput.addEventListener("input", () => priceState(priceInput, "custom"));
     tr.querySelectorAll('[data-material-field="x"],[data-material-field="y"],[data-material-field="t"]').forEach(input => input.addEventListener("input", () => { refreshSuggestion(); changed(); }));
-    tr.querySelector('[data-material-field="grade"]').addEventListener("input", () => { refreshSuggestion(); changed(); });
+    tr.querySelector('[data-material-field="grade"]').addEventListener("input", () => {
+      refreshSuggestion();
+      if (priceInput.dataset.priceSource === "recommended") priceInput.value = recommendedPrice(readMaterialRow(tr).grade) ?? "";
+      changed();
+    });
     tr.querySelectorAll("input,select").forEach(input => { if (!["x", "y", "t", "grade"].includes(input.dataset.materialField)) input.addEventListener("input", changed); });
     tr.querySelector(".move-material-up").addEventListener("click", () => moveTableRow(tr, -1, renumberMaterials));
     tr.querySelector(".move-material-down").addEventListener("click", () => moveTableRow(tr, 1, renumberMaterials));
@@ -249,7 +324,7 @@
 
   function readMaterialRow(row) {
     const value = field => row.querySelector(`[data-material-field="${field}"]`).value;
-    return { id: row.dataset.id, name: value("name").trim(), grade: value("grade"), x: number(value("x")), y: number(value("y")), t: number(value("t")), rawX: number(value("rawX")), rawY: number(value("rawY")), rawT: number(value("rawT")), qty: number(value("qty")), unitPrice: number(value("unitPrice")) };
+    return { id: row.dataset.id, name: value("name").trim(), grade: value("grade"), x: number(value("x")), y: number(value("y")), t: number(value("t")), rawX: number(value("rawX")), rawY: number(value("rawY")), rawT: number(value("rawT")), qty: number(value("qty")), unitPrice: number(value("unitPrice")), unitPriceSource: row.querySelector(".material-price").dataset.priceSource };
   }
 
   function readMaterials() {
@@ -257,7 +332,7 @@
   }
 
   function renderMaterials(materials) {
-    const source = materials?.length ? materials : DEFAULT_MATERIALS.map(([name, grade]) => ({ name, grade, qty: 1 }));
+    const source = materials?.length ? materials : defaultMaterials();
     materialsBody.replaceChildren(...source.map(materialRow));
     renumberMaterials();
   }
@@ -312,15 +387,23 @@
     tr.innerHTML = `<td>${index + 1}</td><td><select data-processing-field="group" aria-label="${locale === "ja" ? "加工区分" : "가공 구분"} ${index + 1}"><option value="machining">${localized.groups.machining}</option><option value="heat">${localized.groups.heat}</option><option value="edm">${localized.groups.edm}</option></select></td><td><input class="processing-name" data-processing-field="name" value="${escapeHtml(translatedKnown(item.name || "", PROCESS_NAME_TRANSLATIONS, locale))}" aria-label="${locale === "ja" ? "加工項目" : "가공 항목"} ${index + 1}"></td><td><select data-processing-field="method" aria-label="${locale === "ja" ? "計算方式" : "계산 방식"} ${index + 1}"><option value="hour">${localized.methods.hour[0]}</option><option value="weight">${localized.methods.weight[0]}</option><option value="lump">${localized.methods.lump[0]}</option></select></td><td><input class="processing-qty" data-processing-field="qty" type="number" min="0" step="0.1" value="${number(item.qty) || ""}"></td><td><output class="processing-unit">${localized.methods[method][1]}</output></td><td><input class="processing-rate" data-processing-field="rate" type="number" min="0" step="1" value="${number(item.rate) || ""}" placeholder="${PROCESSING_METHODS[method].placeholder}"></td><td><output class="processing-cost">${money(0)}</output></td><td><div class="row-order-actions"><button class="move-processing-up" type="button" aria-label="上へ移動">↑</button><button class="move-processing-down" type="button" aria-label="下へ移動">↓</button><button class="remove-processing" type="button" aria-label="削除">×</button></div></td>`;
     tr.querySelector('[data-processing-field="group"]').value = item.group || "machining";
     tr.querySelector('[data-processing-field="method"]').value = method;
+    const rateInput = tr.querySelector(".processing-rate");
+    const rateSource = item.rateSource || (Object.hasOwn(item, "rate") ? "custom" : "recommended");
+    rateInput.value = Object.hasOwn(item, "rate") ? number(item.rate) : recommendedRate({ ...item, method, group: tr.dataset.group }) ?? "";
+    priceState(rateInput, rateSource);
     const refreshRowStyle = () => {
       tr.dataset.group = tr.querySelector('[data-processing-field="group"]').value;
       const selectedMethod = tr.querySelector('[data-processing-field="method"]').value;
       tr.querySelector(".processing-unit").value = textSet().methods[selectedMethod][1];
       tr.querySelector(".processing-rate").placeholder = PROCESSING_METHODS[selectedMethod].placeholder;
       if (selectedMethod === "lump" && !number(tr.querySelector(".processing-qty").value)) tr.querySelector(".processing-qty").value = 1;
-      if (tr.dataset.group === "heat" && selectedMethod === "hour" && !number(tr.querySelector(".processing-rate").value)) tr.querySelector(".processing-rate").value = 65000;
     };
-    tr.querySelectorAll("input,select").forEach(control => control.addEventListener("input", () => { refreshRowStyle(); changed(); }));
+    tr.querySelectorAll("input,select").forEach(control => control.addEventListener("input", () => {
+      if (control === rateInput) priceState(rateInput, "custom");
+      refreshRowStyle();
+      if (["name", "group", "method"].includes(control.dataset.processingField) && rateInput.dataset.priceSource === "recommended") rateInput.value = recommendedRate(readProcessingRow(tr)) ?? "";
+      changed();
+    }));
     tr.querySelector(".move-processing-up").addEventListener("click", () => moveTableRow(tr, -1, renumberProcessing));
     tr.querySelector(".move-processing-down").addEventListener("click", () => moveTableRow(tr, 1, renumberProcessing));
     tr.querySelector(".remove-processing").addEventListener("click", () => {
@@ -343,7 +426,7 @@
 
   function readProcessingRow(row) {
     const value = field => row.querySelector(`[data-processing-field="${field}"]`).value;
-    return { id: row.dataset.id, group: value("group"), name: value("name").trim(), method: value("method"), qty: number(value("qty")), rate: number(value("rate")) };
+    return { id: row.dataset.id, group: value("group"), name: value("name").trim(), method: value("method"), qty: number(value("qty")), rate: number(value("rate")), rateSource: row.querySelector(".processing-rate").dataset.priceSource };
   }
 
   function readProcessing() {
@@ -399,6 +482,7 @@
   }
 
   function writeData(data) {
+    const previousCurrency = data.currency;
     const defaults = blankData();
     const hasItems = Array.isArray(data.items) && data.items.some(item => String(item.name || item.description || "").trim() || number(item.price));
     const hasMaterials = Array.isArray(data.materials) && data.materials.some(item => String(item.name || item.grade || "").trim() || number(item.x) || number(item.y) || number(item.t));
@@ -406,7 +490,10 @@
     data = { ...defaults, ...data, items: hasItems ? data.items : defaults.items, materials: hasMaterials ? data.materials : defaults.materials, processing: hasProcessing ? data.processing : defaults.processing };
     if (!PDF_TEXT[data.documentLocale]) data.documentLocale = data.currency === "JPY" ? "ja" : data.currency === "USD" ? "en" : initialLocale;
     data.currency = CURRENCY_BY_LOCALE[data.documentLocale];
-    if (data.currency !== "KRW") data.processing = data.processing.map(item => ({ ...item, rate: 0 }));
+    if (previousCurrency && previousCurrency !== data.currency) {
+      data.materials = data.materials.map(item => ({ ...item, unitPrice: 0, unitPriceSource: "custom" }));
+      data.processing = data.processing.map(item => ({ ...item, rate: 0, rateSource: "custom" }));
+    }
     const locale = data.documentLocale;
     data.items = data.items.map(item => {
       if (item.name === "조립·사상·트라이비") return { ...item, name: "조립·TRY비", description: "조립 및 TRY" };
@@ -613,17 +700,22 @@
     const roundingLabels = rounding.querySelectorAll(":scope > p > span:not([aria-hidden])");
     roundingLabels[0].textContent = roundingUi[5];
     roundingLabels[1].textContent = roundingUi[6];
+    const recommendationUi = locale === "ja" ? ["推奨単価を読込", "推奨工賃を読込", "薄い文字は推奨値です。未変更の場合はこの値で計算し、直接入力すると入力値を優先します。推奨値はKRW基準です。"] : locale === "en" ? ["Load recommended prices", "Load recommended rates", "Muted values are recommendations used until you edit them. Your entries take priority. Recommendations are in KRW."] : ["권장 단가 불러오기", "권장 임률 불러오기", "흐린 글씨는 권장값이며 수정하지 않으면 계산에 반영됩니다. 직접 입력한 값이 우선 적용됩니다. 권장값은 원화(KRW) 기준입니다."];
+    document.getElementById("restoreMaterialPrices").textContent = recommendationUi[0];
+    document.getElementById("restoreDefaultProcessing").textContent = recommendationUi[1];
+    for (const id of ["materialRecommendationNote", "processingRecommendationNote"]) document.getElementById(id).textContent = recommendationUi[2];
+    document.querySelectorAll(".material-price,.processing-rate").forEach(input => priceState(input, input.dataset.priceSource));
   }
 
   function changeDocumentLocale(locale) {
+    const previousCurrency = form.elements.currency.value;
     const normalized = PDF_TEXT[locale] ? locale : "ko";
     form.elements.documentLocale.value = normalized;
     form.elements.currency.value = CURRENCY_BY_LOCALE[normalized];
     document.getElementById("documentLocale").value = normalized;
-    if (CURRENCY_BY_LOCALE[normalized] !== "KRW") {
-      renderProcessing(readProcessing().map(item => ({ ...item, rate: 0 })));
-    } else if (readProcessing().every(item => !number(item.rate))) {
-      renderProcessing(defaultProcessing("KRW"));
+    if (previousCurrency !== form.elements.currency.value) {
+      renderMaterials(readMaterials().map(item => ({ ...item, unitPrice: recommendedPrice(item.grade) ?? 0, unitPriceSource: "recommended" })));
+      renderProcessing(readProcessing().map(item => ({ ...item, rate: recommendedRate(item) ?? 0, rateSource: "recommended" })));
     }
     applyInterfaceLocale(normalized);
   }
@@ -1164,9 +1256,10 @@
   form.addEventListener("change", changed);
   document.getElementById("addItem").addEventListener("click", () => { if (itemsBody.children.length >= 10) { setStatus("PDF 한 페이지 출력을 위해 견적 항목은 최대 10개까지 지원합니다.", "error"); return; } itemsBody.append(itemRow({ qty: 1, unit: "식", price: 0 })); changed(); });
   document.getElementById("addMaterial").addEventListener("click", () => { if (materialsBody.children.length >= 10) { setStatus("PDF 한 페이지 출력을 위해 소재 항목은 최대 10개까지 지원합니다.", "error"); return; } materialsBody.append(materialRow({ qty: 1 }, materialsBody.children.length)); renumberMaterials(); changed(); });
-  document.getElementById("restoreDefaultMaterials").addEventListener("click", () => { if (!confirm("현재 소재 항목을 기본 8개 항목으로 바꾸시겠습니까?")) return; renderMaterials(DEFAULT_MATERIALS.map(([name, grade]) => ({ name, grade, qty: 1 }))); changed(); });
-  document.getElementById("addProcessing").addEventListener("click", () => { if (processingBody.children.length >= 12) { setStatus("PDF 한 페이지 출력을 위해 가공 항목은 최대 12개까지 지원합니다.", "error"); return; } processingBody.append(processingRow({ group: "machining", name: "", method: "hour", qty: 0, rate: 0 }, processingBody.children.length)); renumberProcessing(); changed(); });
-  document.getElementById("restoreDefaultProcessing").addEventListener("click", () => { if (!confirm("현재 가공 항목과 임률을 기본값으로 복원하시겠습니까?")) return; renderProcessing(defaultProcessing(form.elements.currency.value)); changed(); });
+  document.getElementById("restoreDefaultMaterials").addEventListener("click", () => { if (!confirm("現在の材料項目を基本8項目に置き換えますか？\n현재 소재 항목을 기본 8개 항목으로 바꾸시겠습니까?")) return; renderMaterials(defaultMaterials()); changed(); });
+  document.getElementById("restoreMaterialPrices").addEventListener("click", () => restoreRecommendations("material"));
+  document.getElementById("addProcessing").addEventListener("click", () => { if (processingBody.children.length >= 12) { setStatus("PDF 한 페이지 출력을 위해 가공 항목은 최대 12개까지 지원합니다.", "error"); return; } processingBody.append(processingRow({ group: "machining", name: "", method: "hour", qty: 0 }, processingBody.children.length)); renumberProcessing(); changed(); });
+  document.getElementById("restoreDefaultProcessing").addEventListener("click", () => restoreRecommendations("processing"));
   document.getElementById("applyMaterialTotal").addEventListener("click", applyMaterialTotal);
   document.getElementById("applyProcessingTotal").addEventListener("click", applyProcessingTotal);
   document.getElementById("openMaterialCalculator").addEventListener("click", openMaterialDialog);
@@ -1190,11 +1283,13 @@
   document.getElementById("newQuote").addEventListener("click", () => { if (!confirm("현재 견적서를 새 견적서로 바꾸시겠습니까? 자동 저장된 기존 견적은 목록에 남습니다.")) return; const data = blankData(); writeData(data); saveLocal(); });
 
   async function initialize() {
+    try { await loadRecommendations(); }
+    catch { recommendationLoadFailed = true; }
     try {
       const list = await dbRequest("readonly", store => store.getAll());
       list.sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")));
       if (list[0]) {
-        const latest = requestedLocale && PDF_TEXT[requestedLocale] ? { ...list[0], documentLocale: requestedLocale, currency: CURRENCY_BY_LOCALE[requestedLocale] } : list[0];
+        const latest = requestedLocale && PDF_TEXT[requestedLocale] ? { ...list[0], documentLocale: requestedLocale } : list[0];
         writeData(latest);
         await refreshSavedQuotes(list[0].id);
         setStatus("마지막으로 작성한 로컬 견적을 불러왔습니다.", "success");
@@ -1212,5 +1307,7 @@
     if (new URLSearchParams(location.search).get("tool") === "processing") openProcessingDialog();
   }
 
-  initialize();
+  initialize().then(() => {
+    if (recommendationLoadFailed) for (const id of ["materialRecommendationNote", "processingRecommendationNote"]) document.getElementById(id).textContent = "권장값을 불러오지 못했습니다. 저장된 값은 유지되며 새 단가·임률은 직접 입력해 주세요.";
+  });
 })();
