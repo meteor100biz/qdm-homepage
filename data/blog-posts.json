@@ -23,7 +23,7 @@
     "relatedPortfolioTitle": "",
     "image": "/blog/structural-analysis-20261129/main.png",
     "url": "/blog/structural-analysis-20261129/",
-    "modifiedAt": "2026-11-29",
+    "modifiedAt": "2026-12-12",
     "sections": [
       {
         "heading": "구조물의 충격해석과 동적 응답",
@@ -44,7 +44,7 @@
       {
         "heading": "과도 동적 구조해석 모델 및 메시",
         "body": "해석 대상은 자동차 휠하우스 내부에 장착되는 플라스틱 보호 커버입니다. 복잡한 곡면과 보강 형상, 다수의 체결부로 구성되어 있으며, 제품의 두께는 약 2.2mm입니다.\n\n유한요소해석(FEA)을 위해 제품의 3D 형상을 기반으로 Solid 요소를 적용하고, 체결부 및 형상 변화가 있는 영역을 포함하여 메시를 생성하였습니다.\n\n재질은 자동차 휠하우스 커버에 사용되는 충격 보강 폴리프로필렌(PP-EPDM)을 가정하였으며, 선형 탄성 물성을 적용하였습니다.\n\n해석 모델의 체적과 밀도를 기준으로 산출한 전체 질량은 약 1.86kg입니다.",
-        "bullets": "해석 프로그램 : PrePoMax 3.0\n해석 솔버 : CalculiX\n요소 유형 : Solid\n제품 두께 : 약 2.2mm\n가정 재질 : PP-EPDM\n밀도 : 950kg/m³\n탄성계수 : 1,200MPa\n포아송비 : 0.40\n해석 모델 질량 : 약 1.86kg",
+        "bullets": "해석 프로그램 : METHEORIA (메테오리아)\n해석 솔버 : CalculiX\n요소 유형 : Solid\n제품 두께 : 약 2.2mm\n가정 재질 : PP-EPDM\n밀도 : 950kg/m³\n탄성계수 : 1,200MPa\n포아송비 : 0.40\n해석 모델 질량 : 약 1.86kg",
         "image": "/blog/structural-analysis-20261129/section-3-01.png",
         "imageAlt": "자동차 휠하우스 커버의 과도 동적 구조해석을 위한 유한요소 메시 생성 결과",
         "caption": "복잡한 곡면 및 체결부 형상을 고려한 Solid 요소 기반 유한요소해석 모델"
