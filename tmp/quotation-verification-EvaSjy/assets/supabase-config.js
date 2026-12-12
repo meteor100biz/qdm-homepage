@@ -1,1 +1,0 @@
-window.QDM_SUPABASE_URL="https://example.invalid";
