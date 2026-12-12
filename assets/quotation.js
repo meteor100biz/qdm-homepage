@@ -2,7 +2,8 @@
   "use strict";
 
   const FORM_FORMAT = "qdm.press-die-quotation";
-  const FORM_VERSION = 4;
+  const FORM_VERSION = 5;
+  const APP_REVISION = "2026.12.12-02";
   const DB_NAME = "qdm-local-tools";
   const STORE_NAME = "press-die-quotes";
   const form = document.getElementById("quoteForm");
@@ -17,6 +18,7 @@
   let saveTimer;
   let recommendationConfig = null;
   let recommendationLoadFailed = false;
+  let stockDb = null;
   const requestedLocale = new URLSearchParams(location.search).get("lang") || (document.documentElement.lang.toLowerCase().startsWith("ja") ? "ja" : "ko");
   const initialLocale = ["ko", "ja", "en"].includes(requestedLocale) ? requestedLocale : "ko";
   const CURRENCY_BY_LOCALE = { ko: "KRW", ja: "JPY", en: "USD" };
@@ -29,7 +31,7 @@
       itemHeaders: ["항목", "내용·사양", "수량", "단위", "금액"], subtotal: "항목 합계", overhead: "일반관리비·이윤", supply: "공급가액", vat: "부가세", grand: "총 견적금액", notes: "견적 조건 및 특기사항",
       materialTitle: "별첨1 · 금형소재 산출 명세서", materialSubtitle: "PRESS DIE MATERIAL COST DETAIL", projectLabel: "PROJECT / 금형명", materialCards: ["산출 품목", "총 원소재 중량", "금형 소재비 합계"], kinds: "종",
       materialHeaders: ["NO.", "명칭", "재질", "완성치수\n폭 × 길이 × 두께", "추천 원소재\n폭 × 길이 × 두께", "수량", "중량(kg)", "단가/kg", "금액"], rounding: "반올림 계산", notApplied: "미적용", roundingUnits: { 100: "백원", 1000: "천원", 10000: "만원" }, unitSuffix: "단위", materialTotal: "소재비 합계", basis: "산출 기준",
-      materialNotes: ["- 중량 = 추천 원소재 폭 × 길이 × 두께 × 수량 × 강재 밀도(7.85 g/cm³)", "- 추천 원소재는 참고 규격이며, 실제 견적·발주 시 공급사의 보유 규격과 가공여유를 확인해야 합니다."],
+      materialNotes: ["- 중량 = 추천 원소재 폭 × 길이 × 두께 × 수량 × 강재 밀도(7.85 g/cm³)", "- 공급 호칭규격 기준: 폭·길이는 5mm 단위 및 완성치수 초과, 두께는 완성 두께+1mm 이상. 재고·공차 별도 확인."],
       processingTitle: "별첨2 · 가공비용 산출 명세서", processingSubtitle: "PRESS DIE PROCESSING COST DETAIL", processingCards: ["기계가공비", "열처리비", "와이어·방전비", "가공비 합계"], processingHeaders: ["NO.", "구분", "가공 항목", "계산 방식", "투입량", "단위", "임률·단가", "금액"], processingTotal: "가공비 합계",
       processingNotes: ["- 기계가공·와이어·방전: 투입시간 × 시간당 임률 / 일괄식: 수량 × 금액", "- 열처리 권장식: 처리중량(kg) × kg당 단가. 재질·경도·로트에 맞는 업체 단가를 적용합니다."],
       groups: { machining: "기계가공", heat: "열처리", edm: "와이어·방전" }, methods: { hour: ["시간식", "시간"], weight: ["중량식", "kg"], lump: ["일괄식", "식"] }, unitEach: "식", attachment1: "[별첨1]", attachment2: "[별첨2]"
@@ -41,7 +43,7 @@
       itemHeaders: ["項目", "内容・仕様", "数量", "単位", "金額"], subtotal: "項目合計", overhead: "一般管理費・利益", supply: "税抜金額", vat: "消費税", grand: "御見積金額", notes: "見積条件・特記事項",
       materialTitle: "別紙1 · 金型材料費明細書", materialSubtitle: "PRESS DIE MATERIAL COST DETAIL", projectLabel: "PROJECT / 金型名", materialCards: ["算出品目", "材料総重量", "金型材料費合計"], kinds: "品目",
       materialHeaders: ["NO.", "名称", "材質", "仕上寸法\n幅 × 長さ × 厚さ", "推奨素材寸法\n幅 × 長さ × 厚さ", "数量", "重量(kg)", "単価/kg", "金額"], rounding: "端数処理", notApplied: "適用なし", roundingUnits: { 100: "百円", 1000: "千円", 10000: "万円" }, unitSuffix: "単位", materialTotal: "材料費合計", basis: "算出基準",
-      materialNotes: ["- 重量 = 推奨素材の幅 × 長さ × 厚さ × 数量 × 鋼材密度(7.85 g/cm³)", "- 推奨素材寸法は参考値です。見積・発注前に供給元の在庫寸法と加工余裕をご確認ください。"],
+      materialNotes: ["- 重量 = 推奨素材の幅 × 長さ × 厚さ × 数量 × 鋼材密度(7.85 g/cm³)", "- 呼び寸法基準：幅・長さは仕上寸法超の5mm単位、厚さは仕上寸法+1mm以上。在庫・公差は別途確認。"],
       processingTitle: "別紙2 · 加工費明細書", processingSubtitle: "PRESS DIE PROCESSING COST DETAIL", processingCards: ["機械加工費", "熱処理費", "ワイヤー・放電加工費", "加工費合計"], processingHeaders: ["NO.", "区分", "加工項目", "計算方式", "投入量", "単位", "工賃・単価", "金額"], processingTotal: "加工費合計",
       processingNotes: ["- 機械加工・ワイヤー・放電：投入時間 × 時間単価 / 一式：数量 × 金額", "- 熱処理推奨式：処理重量(kg) × kg単価。材質・硬度・ロットに応じた業者単価を適用してください。"],
       groups: { machining: "機械加工", heat: "熱処理", edm: "ワイヤー・放電" }, methods: { hour: ["時間式", "時間"], weight: ["重量式", "kg"], lump: ["一式", "式"] }, unitEach: "式", attachment1: "[別紙1]", attachment2: "[別紙2]"
@@ -53,7 +55,7 @@
       itemHeaders: ["Item", "Description / Specification", "Qty", "Unit", "Amount"], subtotal: "Item Subtotal", overhead: "Overhead / Profit", supply: "Net Amount", vat: "VAT", grand: "TOTAL QUOTATION", notes: "Terms and Special Notes",
       materialTitle: "APPENDIX 1 · MATERIAL COST DETAIL", materialSubtitle: "PRESS DIE MATERIAL COST DETAIL", projectLabel: "PROJECT / DIE NAME", materialCards: ["Costed Items", "Total Material Weight", "Material Cost Total"], kinds: "items",
       materialHeaders: ["NO.", "Name", "Grade", "Finished Size\nW × L × T", "Recommended Stock\nW × L × T", "Qty", "Weight(kg)", "Rate/kg", "Amount"], rounding: "Rounding", notApplied: "Not applied", roundingUnits: { 100: "hundreds", 1000: "thousands", 10000: "ten-thousands" }, unitSuffix: "", materialTotal: "Material Cost Total", basis: "Calculation Basis",
-      materialNotes: ["- Weight = recommended stock width × length × thickness × quantity × steel density (7.85 g/cm³)", "- Recommended stock sizes are references. Confirm supplier stock sizes and machining allowance before ordering."],
+      materialNotes: ["- Weight = recommended stock width × length × thickness × quantity × steel density (7.85 g/cm³)", "- Catalog nominal sizes: W/L on 5mm steps above finished size; thickness at least +1mm. Confirm supply and tolerances."],
       processingTitle: "APPENDIX 2 · PROCESSING COST DETAIL", processingSubtitle: "PRESS DIE PROCESSING COST DETAIL", processingCards: ["Machining", "Heat Treatment", "Wire / EDM", "Processing Total"], processingHeaders: ["NO.", "Category", "Process", "Method", "Input", "Unit", "Rate", "Amount"], processingTotal: "Processing Cost Total",
       processingNotes: ["- Machining, wire and EDM: input hours × hourly rate / Lump sum: quantity × amount", "- Heat treatment: processed weight (kg) × rate/kg. Apply the supplier rate for the grade, hardness and lot."],
       groups: { machining: "Machining", heat: "Heat Treatment", edm: "Wire / EDM" }, methods: { hour: ["Hourly", "hr"], weight: ["By weight", "kg"], lump: ["Lump sum", "lot"] }, unitEach: "lot", attachment1: "[Appendix 1]", attachment2: "[Appendix 2]"
@@ -107,6 +109,7 @@
     if (!response.ok) throw new Error("권장 단가를 불러오지 못했습니다.");
     recommendationConfig = QdmQuotationDefaults.validate(await response.json());
     recommendationLoadFailed = false;
+    renderQuotationBasis();
     return recommendationConfig;
   }
 
@@ -268,15 +271,106 @@
   }
 
   function suggestedRawDimensions(material) {
-    const x = number(material.x), y = number(material.y), t = number(material.t);
-    if (!x || !y || !t) return { rawX: 0, rawY: 0, rawT: 0 };
-    if (["SKD11", "STD11"].includes(String(material.grade || "").trim().toUpperCase())) {
-      return { rawX: Math.round((x + 0.3) * 10) / 10, rawY: Math.round((y + 0.3) * 10) / 10, rawT: Math.round((t + 0.3) * 10) / 10 };
+    return QdmMaterialStock.recommend(stockDb, material);
+  }
+
+  async function loadStockDb() {
+    const response = await fetch("/data/material-stock.json", { cache: "no-store", signal: AbortSignal.timeout(8000) });
+    if (!response.ok) throw new Error("공급 규격을 불러오지 못했습니다.");
+    stockDb = QdmMaterialStock.validate(await response.json());
+    renderQuotationBasis();
+  }
+
+  function renderQuotationBasis() {
+    const card = document.getElementById("quotationBasis");
+    if (!card) return;
+    const locale = documentLocale();
+    const copy = locale === "ja" ? ["計算基準・更新情報", "供給規格DB確認日", "推奨単価・工賃更新日", "公開供給資料を確認した日付です。在庫・納期を保証するものではありません。", "未読込"] : locale === "en" ? ["Calculation basis & updates", "Stock DB checked", "Recommended prices updated", "Dates show when published supplier data was checked. Confirm availability and lead time with the supplier.", "Unavailable"] : ["계산 기준·업데이트", "공급 규격 DB 확인일", "권장 단가·임률 갱신일", "공개 공급자료를 확인한 날짜입니다. 현재 재고·납기를 보증하지 않습니다.", "불러오지 못함"];
+    card.querySelector("h2").textContent = copy[0];
+    card.querySelector('[data-basis="revision"]').textContent = `REV ${APP_REVISION}`;
+    card.querySelector('[data-basis="stock"]').textContent = `${copy[1]}: ${stockDb?.researchedOn || copy[4]}${stockDb?.revision ? ` (${stockDb.revision})` : ""}`;
+    const timestamp = recommendationConfig?.updatedAt;
+    const date = timestamp && Number.isFinite(Date.parse(timestamp)) ? new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(timestamp)) : copy[4];
+    card.querySelector('[data-basis="prices"]').textContent = `${copy[2]}: ${date}`;
+    card.querySelector('[data-basis="note"]').textContent = copy[3];
+  }
+
+  function stockText() {
+    return documentLocale() === "ja" ? { incomplete:"仕上寸法を入力", pending:"供給元の確認が必要", manual:"直接入力・供給元の確認が必要", integer:"素材寸法は正の整数を入力", step:"幅・長さは5mm単位で入力", allowance:"幅・長さは仕上寸法超、厚さは仕上寸法+1mm以上", matched:"供給規格", price:"面加工品・単価の確認が必要", unavailable:"規格DBを読込できません", confirm:"入力済み寸法をカタログ規格または注文切断参考寸法から再選択します。確認範囲外は空欄になります。続けますか？" } : documentLocale() === "en" ? { incomplete:"Enter finished dimensions", pending:"Check with supplier", manual:"Manual dimensions: confirm supply", integer:"Stock dimensions must be positive integers", step:"Width and length must be multiples of 5mm", allowance:"Stock W/L must exceed finished size; T must be at least +1mm", matched:"Catalog size", price:"Machined plate: verify price", unavailable:"Stock database unavailable", confirm:"Replace the current dimensions with catalog sizes or order-cut references? Sizes outside the documented ranges will be cleared." } : { incomplete:"완성치수를 입력해 주세요", pending:"공급처 확인 필요", manual:"직접 입력 · 공급처 확인 필요", integer:"원소재 치수는 양의 정수로 입력해 주세요", step:"폭·길이는 5mm 단위로 입력해 주세요", allowance:"폭·길이는 완성치수 초과, 두께는 완성 두께+1mm 이상이어야 합니다", matched:"공급 규격", price:"면가공품 · 단가 별도 확인", unavailable:"공급 규격 DB를 불러오지 못했습니다", confirm:"현재 입력한 원소재 치수를 공급표 규격 또는 주문 절단 참고치로 다시 선택합니다. 확인한 범위 밖의 치수는 빈칸으로 바뀝니다. 계속하시겠습니까?" };
+  }
+
+  function materialInUse(material) {
+    return number(material.qty) > 0 && [material.x,material.y,material.t,material.rawX,material.rawY,material.rawT].some(value => number(value) !== 0);
+  }
+
+  function selectStockForRow(row) {
+    const result = suggestedRawDimensions(readMaterialRow(row));
+    const selected = ["matched", "reference"].includes(result.status);
+    ["rawX","rawY","rawT"].forEach(field => { row.querySelector(`[data-material-field="${field}"]`).value = selected ? result[field] : ""; });
+    row.dataset.rawMode = "recommended";
+    row.__stockSelection = selected ? { ...result, source: { ...stockDb.sources.find(source => source.id === result.sourceId) } } : null;
+    updateStockRow(row);
+  }
+
+  function updateStockRow(row) {
+    const material = readMaterialRow(row), copy = stockText();
+    const notice = row.querySelector(".stock-status");
+    const inUse = materialInUse(material);
+    const error = QdmMaterialStock.dimensionError(material);
+    const errorMessage = !QdmMaterialStock.minimums(material) ? copy.incomplete : [material.rawX,material.rawY,material.rawT].some(value => number(value) > 0) ? (copy[error] || copy.pending) : stockDb ? copy.pending : copy.unavailable;
+    row.classList.toggle("stock-unresolved", inUse && Boolean(error));
+    const inputs = row.querySelectorAll(".raw-dims input");
+    inputs.forEach(input => input.setCustomValidity(inUse && error ? errorMessage : ""));
+    notice.replaceChildren();
+    if (!inUse) return;
+    if (error) {
+      notice.textContent = errorMessage;
+      notice.dataset.state = "warning";
+      return;
     }
-    return { rawX: Math.ceil(x + 3), rawY: Math.ceil(y + 3), rawT: Math.ceil(t + 3) };
+    const selection = row.__stockSelection;
+    const matches = row.dataset.rawMode === "recommended" && selection && QdmMaterialStock.identifies(stockDb, material, selection.recordId);
+    const record = matches ? stockDb.records.find(item => item.id === selection.recordId) : null;
+    const reference = record?.kind === "order-cut";
+    const referenceCopy = documentLocale() === "ja" ? ["注文切断の参考寸法", "厚さ・幅・長さの供給組合せを確認してください", "熱処理・研磨品：単価・加工工程を別途確認"] : documentLocale() === "en" ? ["Order-cut reference", "Confirm the actual thickness/width/length combination", "Hardened/ground plate: verify price and processing"] : ["주문 절단 참고치", "두께·폭·길이 조합의 실제 공급 여부 확인 필요", "열처리·연마품 · 단가·가공 공정 별도 확인"];
+    notice.dataset.state = matches ? reference ? "reference" : "matched" : "manual";
+    if (!matches) { notice.textContent = copy.manual; return; }
+    const source = stockDb.sources.find(item => item.id === record.sourceId);
+    notice.append(document.createTextNode((reference ? referenceCopy[0] : copy.matched) + " · "));
+    if (source && /^https:\/\//.test(source.url)) {
+      const link = document.createElement("a"); link.href = source.url; link.target = "_blank"; link.rel = "noopener noreferrer";
+      link.textContent = source.supplier; link.title = `${source.title} · ${source.checkedOn}`; notice.append(link);
+    }
+    if (record.heatTreated) notice.append(document.createTextNode(` · ${referenceCopy[2]}`));
+    else if (record.priceReview) notice.append(document.createTextNode(` · ${copy.price}`));
+    if (reference) {
+      const condition = document.createElement("span"); condition.className = "stock-condition"; condition.textContent = referenceCopy[1]; notice.append(condition);
+    }
+  }
+
+  function verifyMaterialDimensions() {
+    const row = [...materialsBody.rows].find(entry => { const material = readMaterialRow(entry); return materialInUse(material) && QdmMaterialStock.dimensionError(material); });
+    if (!row) return true;
+    openMaterialDialog(); updateStockRow(row);
+    row.scrollIntoView({ block: "center" });
+    row.querySelector('[data-material-field="rawX"]').reportValidity();
+    return false;
+  }
+
+  async function reselectMaterialStock() {
+    if (!confirm(stockText().confirm)) return;
+    const button = document.getElementById("selectMaterialStock"); button.disabled = true;
+    try {
+      await loadStockDb();
+      [...materialsBody.rows].forEach(selectStockForRow);
+      changed();
+    } catch {
+      document.getElementById("materialStockNote").textContent = stockText().unavailable;
+    } finally { button.disabled = false; }
   }
 
   function materialWeight(material) {
+    if (QdmMaterialStock.dimensionError(material)) return 0;
     const density = MATERIAL_DENSITY[String(material.grade || "").trim().toUpperCase()] || 7.85;
     return number(material.rawX) * number(material.rawY) * number(material.rawT) * Math.max(number(material.qty), 0) * density / 1000000;
   }
@@ -285,11 +379,14 @@
     const tr = document.createElement("tr");
     tr.dataset.id = material.id || crypto.randomUUID();
     tr.innerHTML = `<td>${index + 1}</td><td><input class="material-name" data-material-field="name" value="${escapeHtml(material.name)}" aria-label="소재 ${index + 1} 명칭"></td><td><input class="material-grade" data-material-field="grade" list="materialGradeOptions" value="${escapeHtml(material.grade || "")}" placeholder="직접 입력" aria-label="소재 ${index + 1} 재질"></td><td><div class="material-dims"><input data-material-field="x" type="number" min="0" step="0.1" value="${number(material.x) || ""}" placeholder="폭" aria-label="소재 ${index + 1} 완성 폭"><input data-material-field="y" type="number" min="0" step="0.1" value="${number(material.y) || ""}" placeholder="길이" aria-label="소재 ${index + 1} 완성 길이"><input data-material-field="t" type="number" min="0" step="0.1" value="${number(material.t) || ""}" placeholder="두께" aria-label="소재 ${index + 1} 완성 두께"></div></td><td><div class="material-dims raw-dims"><input data-material-field="rawX" type="number" min="0" step="0.1" value="${number(material.rawX) || ""}" placeholder="폭" aria-label="소재 ${index + 1} 원소재 폭"><input data-material-field="rawY" type="number" min="0" step="0.1" value="${number(material.rawY) || ""}" placeholder="길이" aria-label="소재 ${index + 1} 원소재 길이"><input data-material-field="rawT" type="number" min="0" step="0.1" value="${number(material.rawT) || ""}" placeholder="두께" aria-label="소재 ${index + 1} 원소재 두께"></div></td><td><input class="material-qty" data-material-field="qty" type="number" min="0" step="1" value="${number(material.qty) || 1}" aria-label="소재 ${index + 1} 수량"></td><td><output class="material-weight">0.00</output></td><td><input class="material-price" data-material-field="unitPrice" type="number" min="0" step="1" value="${number(material.unitPrice) || ""}" placeholder="원/kg" aria-label="소재 ${index + 1} kg 단가"></td><td><output class="material-cost">0원</output></td><td><div class="row-order-actions"><button class="move-material-up" type="button" aria-label="소재 항목 위로 이동">↑</button><button class="move-material-down" type="button" aria-label="소재 항목 아래로 이동">↓</button><button class="remove-material" type="button" aria-label="소재 항목 삭제">×</button></div></td>`;
-    const refreshSuggestion = () => {
-      const current = readMaterialRow(tr);
-      const suggested = suggestedRawDimensions(current);
-      ["rawX", "rawY", "rawT"].forEach(field => { tr.querySelector(`[data-material-field="${field}"]`).value = suggested[field] || ""; });
-    };
+    const rawInputs = tr.querySelectorAll(".raw-dims input");
+    rawInputs.forEach(input => { input.step = input.dataset.materialField === "rawT" ? "1" : "5"; input.min = input.dataset.materialField === "rawT" ? "1" : "5"; });
+    const stockNotice = document.createElement("small"); stockNotice.className = "stock-status"; stockNotice.setAttribute("role","status");
+    tr.querySelector(".raw-dims").parentElement.append(stockNotice);
+    tr.dataset.rawMode = material.rawMode || "manual";
+    tr.__stockSelection = material.stockSelection || null;
+    const refreshSuggestion = () => selectStockForRow(tr);
+    rawInputs.forEach(input => input.addEventListener("input", () => { tr.dataset.rawMode = "manual"; tr.__stockSelection = null; updateStockRow(tr); }));
     const priceInput = tr.querySelector(".material-price");
     const priceSource = material.unitPriceSource || (Object.hasOwn(material, "unitPrice") ? "custom" : "recommended");
     if (!Object.hasOwn(material, "unitPrice")) priceInput.value = recommendedPrice(material.grade) ?? "";
@@ -311,6 +408,8 @@
       renumberMaterials();
       changed();
     });
+    if (![material.rawX,material.rawY,material.rawT].some(value => number(value))) selectStockForRow(tr);
+    else updateStockRow(tr);
     return tr;
   }
 
@@ -324,7 +423,7 @@
 
   function readMaterialRow(row) {
     const value = field => row.querySelector(`[data-material-field="${field}"]`).value;
-    return { id: row.dataset.id, name: value("name").trim(), grade: value("grade"), x: number(value("x")), y: number(value("y")), t: number(value("t")), rawX: number(value("rawX")), rawY: number(value("rawY")), rawT: number(value("rawT")), qty: number(value("qty")), unitPrice: number(value("unitPrice")), unitPriceSource: row.querySelector(".material-price").dataset.priceSource };
+    return { id: row.dataset.id, name: value("name").trim(), grade: value("grade"), x: number(value("x")), y: number(value("y")), t: number(value("t")), rawX: number(value("rawX")), rawY: number(value("rawY")), rawT: number(value("rawT")), qty: number(value("qty")), unitPrice: number(value("unitPrice")), unitPriceSource: row.querySelector(".material-price").dataset.priceSource, rawMode: row.dataset.rawMode || "manual", stockSelection: row.__stockSelection || null };
   }
 
   function readMaterials() {
@@ -357,16 +456,19 @@
 
   function calculateMaterials(materials = readMaterials(), currency = form.elements.currency?.value || "KRW", roundingEnabled = form.elements.materialRoundingEnabled?.checked, roundingUnit = form.elements.materialRoundingUnit?.value) {
     const total = materialTotals(materials, roundingEnabled, roundingUnit);
+    const unresolved = materials.some(material => materialInUse(material) && QdmMaterialStock.dimensionError(material));
     [...materialsBody.rows].forEach((row, index) => {
+      updateStockRow(row);
       const weight = materialWeight(materials[index]);
-      row.querySelector(".material-weight").value = weight.toFixed(2);
-      row.querySelector(".material-cost").value = money(Math.round(weight * number(materials[index].unitPrice)), currency);
+      const invalid = materialInUse(materials[index]) && QdmMaterialStock.dimensionError(materials[index]);
+      row.querySelector(".material-weight").value = invalid ? "—" : weight.toFixed(2);
+      row.querySelector(".material-cost").value = invalid ? "—" : money(Math.round(weight * number(materials[index].unitPrice)), currency);
       row.querySelector(".material-price").placeholder = `${currency}/kg`;
     });
-    document.getElementById("materialWeightTotal").textContent = `${total.weight.toFixed(2)} kg`;
-    document.getElementById("materialCostTotal").textContent = money(total.cost, currency);
-    document.getElementById("materialRawCostTotal").textContent = money(total.rawCost, currency);
-    document.getElementById("materialRoundedCostTotal").textContent = money(total.cost, currency);
+    document.getElementById("materialWeightTotal").textContent = unresolved ? stockText().pending : `${total.weight.toFixed(2)} kg`;
+    document.getElementById("materialCostTotal").textContent = unresolved ? stockText().pending : money(total.cost, currency);
+    document.getElementById("materialRawCostTotal").textContent = unresolved ? stockText().pending : money(total.rawCost, currency);
+    document.getElementById("materialRoundedCostTotal").textContent = unresolved ? stockText().pending : money(total.cost, currency);
     return total;
   }
 
@@ -642,7 +744,7 @@
   function updateCalculatorSyncStatus(data) {
     const material = materialTotals(data.materials, data.materialRoundingEnabled, data.materialRoundingUnit);
     const materialItem = data.items.find(item => itemKey(item.name) === "material");
-    const materialSynced = material.rawCost > 0 && Boolean(materialItem) && quoteLineAmount(materialItem) === material.cost;
+    const materialSynced = !data.materials.some(item => materialInUse(item) && QdmMaterialStock.dimensionError(item)) && material.rawCost > 0 && Boolean(materialItem) && quoteLineAmount(materialItem) === material.cost;
     const processing = processingTotals(data.processing);
     const processingSynced = processing.all > 0 && ["machining", "heat", "edm"].every(key => {
       const item = data.items.find(candidate => itemKey(candidate.name) === key);
@@ -691,6 +793,7 @@
     document.querySelector("#openProcessingCalculator > span:first-child").textContent = ui.processing;
     calculators.querySelectorAll(".calculator-link-meta small").forEach(element => { element.textContent = ui.open; });
     document.querySelector(".notice-card h2").textContent = ui.notice;
+    renderQuotationBasis();
     const roundingUi = locale === "ja" ? ["材料費の端数処理を適用", "端数処理単位", "百円単位", "千円単位", "万円単位", "計算材料費", "最終材料費"] : locale === "en" ? ["Apply material cost rounding", "Rounding unit", "Hundreds", "Thousands", "Ten-thousands", "Calculated material cost", "Final material cost"] : ["소재비 반올림 적용", "반올림 단위", "백원 단위", "천원 단위", "만원 단위", "계산 소재비", "최종 소재비"];
     const rounding = document.querySelector(".material-rounding");
     rounding.querySelector(".check-label span").textContent = roundingUi[0];
@@ -705,6 +808,10 @@
     document.getElementById("restoreDefaultProcessing").textContent = recommendationUi[1];
     for (const id of ["materialRecommendationNote", "processingRecommendationNote"]) document.getElementById(id).textContent = recommendationUi[2];
     document.querySelectorAll(".material-price,.processing-rate").forEach(input => priceState(input, input.dataset.priceSource));
+    const stockUi = locale === "ja" ? ["供給規格から再選択", "幅・長さは仕上寸法超の5mm単位、厚さは+1mm以上の整数です。カタログ規格を優先し、該当しない大型材はオレンジ色の注文切断参考寸法を表示します。参考寸法の供給組合せ・在庫・納期は未確認です。"] : locale === "en" ? ["Reselect stock sizes", "W/L: 5mm steps above finished size; thickness: integer, at least +1mm. Catalog sizes take priority. Orange order-cut references are calculated from published ranges; actual supply combinations, stock and lead time require confirmation."] : ["공급 규격 다시 선택", "폭·길이는 완성치수보다 큰 5mm 단위, 두께는 +1mm 이상인 정수입니다. 공급표 규격을 우선 선택하며, 해당 규격이 없는 대형재 등은 주황색 주문 절단 참고치를 표시합니다. 참고치는 실제 공급 조합·재고·납기 확인이 필요합니다."];
+    document.getElementById("selectMaterialStock").textContent = stockUi[0];
+    document.getElementById("materialStockNote").textContent = stockDb ? stockUi[1] : stockText().unavailable;
+    [...materialsBody.rows].forEach(updateStockRow);
   }
 
   function changeDocumentLocale(locale) {
@@ -810,6 +917,7 @@
   }
 
   function applyMaterialTotal() {
+    if (!verifyMaterialDimensions()) return;
     const data = readData();
     const materialTotal = materialTotals(data.materials, data.materialRoundingEnabled, data.materialRoundingUnit);
     const target = findOrCreateLinkedItem("material", data);
@@ -1099,7 +1207,7 @@
       ctx.textAlign = "left"; font(30, 400); ctx.fillStyle = colors.ink; centeredCanvasText(ctx, material.name || "-", columns[1] + 15, y + rowH / 2, columns[2] - columns[1] - 30, 36, 3);
       ctx.textAlign = "center"; font(32, 400); ctx.fillStyle = colors.ink; ctx.fillText(material.grade || "-", (columns[2] + columns[3]) / 2, y + rowH / 2);
       font(29, 400); ctx.fillStyle = colors.text; ctx.fillText(`${material.x || 0} × ${material.y || 0} × ${material.t || 0}`, (columns[3] + columns[4]) / 2, y + rowH / 2);
-      font(29, 400); ctx.fillStyle = colors.blue; ctx.fillText(`${material.rawX || 0} × ${material.rawY || 0} × ${material.rawT || 0}`, (columns[4] + columns[5]) / 2, y + rowH / 2);
+      font(29, 400); ctx.fillStyle = colors.blue; ctx.fillText(`${material.rawX || 0} × ${material.rawY || 0} × ${material.rawT || 0}${material.rawMode !== "manual" && material.stockSelection?.confirmationRequired ? " *" : ""}`, (columns[4] + columns[5]) / 2, y + rowH / 2);
       font(30, 400); ctx.fillStyle = colors.text; ctx.fillText(String(material.qty || 0), (columns[5] + columns[6]) / 2, y + rowH / 2); ctx.fillText(weight.toFixed(2), (columns[6] + columns[7]) / 2, y + rowH / 2);
       ctx.textAlign = "right"; ctx.fillText(new Intl.NumberFormat(t.locale).format(number(material.unitPrice)), columns[8] - 14, y + rowH / 2); font(32, 400); ctx.fillStyle = colors.ink; ctx.fillText(money(cost, data.currency), columns[9] - 14, y + rowH / 2);
     });
@@ -1110,6 +1218,7 @@
     const totalY = roundingY + 88;
     box(left, totalY, width, 138, colors.pale, colors.blue, 3); ctx.fillStyle = colors.blue; ctx.fillRect(left, totalY, 9, 138); ctx.textAlign = "left"; font(36, 800); ctx.fillStyle = colors.navy; ctx.fillText(t.materialTotal, left + 30, totalY + 69); ctx.textAlign = "right"; font(44, 400); ctx.fillText(money(materialTotal.cost, data.currency), right - 30, totalY + 69);
     const noteY = totalY + 190; ctx.textAlign = "left"; font(30, 800); ctx.fillStyle = colors.navy; ctx.fillText(t.basis, left, noteY); font(26, 400); ctx.fillStyle = colors.muted; ctx.fillText(t.materialNotes[0], left, noteY + 42); ctx.fillText(t.materialNotes[1], left, noteY + 80);
+    if (visibleMaterials.some(material => material.rawMode !== "manual" && material.stockSelection?.confirmationRequired)) { const referenceNote = data.documentLocale === "ja" ? "* 注文切断の参考寸法：実際の供給組合せは未確認です。" : data.documentLocale === "en" ? "* Order-cut references: actual supply combinations are unconfirmed." : "* 주문 절단 참고치: 두께·폭·길이 조합의 실제 공급 여부는 미확인입니다."; ctx.fillStyle = "#9b541a"; ctx.fillText(referenceNote, left, noteY + 118); }
     footer();
     return canvas;
   }
@@ -1203,6 +1312,7 @@
 
   async function exportPdf() {
     const data = readData();
+    if (data.includeMaterialPage && !verifyMaterialDimensions()) return;
     if (!data.sellerCompany || !data.buyerCompany || !data.projectName) {
       setStatus("PDF 작성 전에 작성 회사명, 납품 회사명, 금형명을 입력해 주세요.", "error");
       form.reportValidity(); return;
@@ -1228,6 +1338,7 @@
 
   function previewPdf() {
     const data = readData();
+    if (data.includeMaterialPage && !verifyMaterialDimensions()) return;
     const locale = documentLocale(data);
     const dialog = document.getElementById("pdfPreviewDialog");
     const pageCount = pdfPageCount(data);
@@ -1258,6 +1369,7 @@
   document.getElementById("addMaterial").addEventListener("click", () => { if (materialsBody.children.length >= 10) { setStatus("PDF 한 페이지 출력을 위해 소재 항목은 최대 10개까지 지원합니다.", "error"); return; } materialsBody.append(materialRow({ qty: 1 }, materialsBody.children.length)); renumberMaterials(); changed(); });
   document.getElementById("restoreDefaultMaterials").addEventListener("click", () => { if (!confirm("現在の材料項目を基本8項目に置き換えますか？\n현재 소재 항목을 기본 8개 항목으로 바꾸시겠습니까?")) return; renderMaterials(defaultMaterials()); changed(); });
   document.getElementById("restoreMaterialPrices").addEventListener("click", () => restoreRecommendations("material"));
+  document.getElementById("selectMaterialStock").addEventListener("click", reselectMaterialStock);
   document.getElementById("addProcessing").addEventListener("click", () => { if (processingBody.children.length >= 12) { setStatus("PDF 한 페이지 출력을 위해 가공 항목은 최대 12개까지 지원합니다.", "error"); return; } processingBody.append(processingRow({ group: "machining", name: "", method: "hour", qty: 0 }, processingBody.children.length)); renumberProcessing(); changed(); });
   document.getElementById("restoreDefaultProcessing").addEventListener("click", () => restoreRecommendations("processing"));
   document.getElementById("applyMaterialTotal").addEventListener("click", applyMaterialTotal);
@@ -1283,8 +1395,8 @@
   document.getElementById("newQuote").addEventListener("click", () => { if (!confirm("현재 견적서를 새 견적서로 바꾸시겠습니까? 자동 저장된 기존 견적은 목록에 남습니다.")) return; const data = blankData(); writeData(data); saveLocal(); });
 
   async function initialize() {
-    try { await loadRecommendations(); }
-    catch { recommendationLoadFailed = true; }
+    const loaded = await Promise.allSettled([loadRecommendations(), loadStockDb()]);
+    if (loaded[0].status === "rejected") recommendationLoadFailed = true;
     try {
       const list = await dbRequest("readonly", store => store.getAll());
       list.sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")));

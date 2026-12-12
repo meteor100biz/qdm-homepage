@@ -28,3 +28,17 @@ body:has(.pdf-preview-dialog[open]){overflow:hidden}.pdf-preview-dialog{width:ca
 .material-table tbody tr:nth-child(odd)>td,.processing-table tbody tr:nth-child(odd)>td{background:#fff}
 .material-table tbody tr:nth-child(even)>td,.processing-table tbody tr:nth-child(even)>td{background:#f3f7fc}
 .material-table tbody tr:focus-within>td:first-child,.processing-table tbody tr:focus-within>td:first-child{box-shadow:inset 3px 0 #7ca5d4;color:#244f81}
+
+/* Supplier stock selection */
+.stock-policy-note{margin:8px 0 12px;padding:10px 12px;border:1px solid #ccdaec;border-radius:8px;background:#eef4fd;color:#385777;font-size:13px;line-height:1.6}
+.stock-status{display:block;margin-top:5px;color:#42617e;font-size:11px;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+.stock-status a{color:#2b5f99;text-decoration:underline;text-underline-offset:2px}
+.stock-status[data-state="warning"]{color:#a04c0d;font-weight:700}
+.stock-status[data-state="manual"]{color:#6c6e76}
+.material-table .stock-unresolved .raw-dims input{border-color:#e1af7b;background:#fffaf3}
+.quotation-basis p{margin:8px 0;color:#62748b;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.quotation-basis [data-basis="revision"]{font-weight:700;color:#385777;letter-spacing:.03em}
+.stock-status .stock-condition{display:block;color:#9b541a}
+.stock-status[data-state="reference"]{color:#9b541a}
+/* A sidebar taller than the viewport must remain scrollable to its last card. */
+.quote-side{position:static;top:auto}

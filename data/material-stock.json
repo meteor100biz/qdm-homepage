@@ -1,0 +1,8322 @@
+{
+  "schemaVersion": 1,
+  "revision": "M20261212.02",
+  "researchedOn": "2026-12-12",
+  "basis": "공급표 호칭규격과 주문 절단 참고 범위를 구분. 현재 재고 보증 아님.",
+  "policy": {
+    "widthLengthStepMm": 5,
+    "finishedMustBeStrictlySmaller": true,
+    "thicknessAllowanceMm": 1,
+    "integerStockOnly": true,
+    "selection": "catalog-first; otherwise order-reference; minimum-volume; thickness,width,length,id tie-break",
+    "rotation": false
+  },
+  "sources": [
+    {
+      "id": "shinjin-s45c",
+      "supplier": "신진에스엠",
+      "title": "SJ S45C 규격표",
+      "url": "https://b2b.shinjin-sm.co.kr/WEBSERVER/sj_b2b/js/cmmn/login/sinjin_catalog.pdf",
+      "printedPages": "14–15",
+      "pdfPage": 8,
+      "publication": "공식 배포 PDF의 생성 메타데이터 2019-01-03",
+      "checkedOn": "2026-12-12",
+      "availability": "catalog-listed",
+      "note": "두께별 실제 표 기재 폭만 추출. 표준 길이 1,240mm. 재고·납기는 별도 확인."
+    },
+    {
+      "id": "shinjin-long",
+      "supplier": "신진에스엠",
+      "title": "SJ SS400/S45C 롱스틸",
+      "url": "https://b2b.shinjin-sm.co.kr/WEBSERVER/sj_b2b/js/cmmn/login/sinjin_catalog.pdf",
+      "printedPages": "18–19",
+      "pdfPage": 10,
+      "checkedOn": "2026-12-12",
+      "availability": "catalog-listed",
+      "note": "길이 1,240~3,200mm. 표 기재 폭·두께 조합만 사용."
+    },
+    {
+      "id": "shinjin-wide",
+      "supplier": "신진에스엠",
+      "title": "SJ SS400/S45C 광폭 규격표",
+      "url": "https://b2b.shinjin-sm.co.kr/WEBSERVER/sj_b2b/js/cmmn/login/sinjin_catalog.pdf",
+      "printedPages": "16–17",
+      "pdfPage": 9,
+      "checkedOn": "2026-12-12",
+      "availability": "confirmation-required",
+      "note": "길이는 고객주문사양이며 최대 길이를 확인하지 못해 자동 추천 제외."
+    },
+    {
+      "id": "shinjin-skd11",
+      "supplier": "신진에스엠",
+      "title": "SJ SKD11 규격표",
+      "url": "https://b2b.shinjin-sm.co.kr/WEBSERVER/sj_b2b/js/cmmn/login/sinjin_catalog.pdf",
+      "printedPages": "24–25",
+      "pdfPage": 13,
+      "checkedOn": "2026-12-12",
+      "availability": "excluded-by-policy",
+      "note": "0.3mm 포함 호칭규격을 원문 그대로 보관. 정수로 반올림하거나 자동 추천하지 않음."
+    },
+    {
+      "id": "misumi-skd",
+      "supplier": "한국미스미",
+      "title": "SKD/S-SKD 마무리 플레이트",
+      "url": "https://kr.misumi-ec.com/pdf/press/2018_pr_1681.pdf",
+      "printedPages": "1681",
+      "pdfPage": 1,
+      "publication": "2018 프레스 카탈로그",
+      "checkedOn": "2026-12-12",
+      "availability": "catalog-listed",
+      "note": "비열처리 SKD11 면가공품의 정수 호칭치수. T=10/B>=200, T=30·35/B=60 제외. T=40·50·60·70은 A=250 또는 B=160만 허용. 일반 원소재 kg단가와 별도 견적 확인 필요."
+    },
+    {
+      "id": "ilkang-std11",
+      "supplier": "일강상사",
+      "title": "넘버원 플레이트 INKD11 STD11 공급 규격",
+      "url": "https://ilkangtrading.com/",
+      "checkedOn": "2026-12-12",
+      "publication": "페이지 수정일 2026-02-21",
+      "availability": "catalog-listed",
+      "note": "INKD11 STD11/SKD11, HRC56~58 열처리·연마품. 도면1 W60×L150, 도면2 W200×L100. 각 도면에 함께 기재된 정수 T만 전사. 일반 흑피 소재 단가 적용 주의. 열처리·연마 완제품이므로 일반 원소재 자동 추천에서 제외."
+    },
+    {
+      "id": "daesung-s45c-cut",
+      "supplier": "대성종합철강",
+      "title": "S45C 후판 공급 범위·CNC 절단",
+      "url": "https://www.daesungsteel.co.kr/page/product/productList.php?part=L-2&spart=M-5",
+      "checkedOn": "2026-12-12",
+      "publication": "현재 공개 웹페이지, 게시일 미기재",
+      "availability": "order-reference",
+      "supportingUrls": [
+        "https://www.daesungsteel.co.kr/page/equipment/cnc.html",
+        "https://www.daesungsteel.co.kr/page/equipment/equipment.html"
+      ],
+      "note": "S45C T12~200×W2438×L6096 공급 범위와 CNC 절단 공정 확인. 범위만 공개되어 개별 두께 재고는 미확인. 5mm 두께 간격은 견적용 보수적 선택 정책이며 공급처의 재고 간격이 아님. 주문 절단 참고치로만 제안."
+    },
+    {
+      "id": "wonil-tool-order",
+      "supplier": "원일특강",
+      "title": "STD11/SKD11 취급·평강 규격·절단 설비",
+      "url": "https://www.wonilsteel.co.kr/product/product5",
+      "checkedOn": "2026-12-12",
+      "publication": "현재 공개 웹페이지, 게시일 미기재",
+      "availability": "order-reference",
+      "supportingUrls": [
+        "https://www.wonilsteel.co.kr/product/product1",
+        "https://www.wonilsteel.co.kr/product/product6",
+        "https://webdev.seahcss.co.kr/support/catalog.asp"
+      ],
+      "note": "KS STD11/JIS SKD11 대응 취급, 16<T≤65 평강의 W150 초과~1010 범위 및 수직 톱 2000×2000×6000 설비 확인. 길이6000은 설비 한계이며 강종별 재고 길이가 아님. 세아 2025-01-03 등록 공구금형강 카탈로그(파일210819) PDF3쪽의 1mm 세분화 생산 설명 참고. 합성한 주문 절단 참고 범위로 모든 T/W/L 조합 공급을 보증하지 않음."
+    }
+  ],
+  "unresolvedGrades": [
+    {
+      "grade": "SB41P",
+      "status": "on-hold",
+      "reason": "관리자 요청으로 조사·적용 보류. 재질 미확정으로 SS400 자동 치환 금지."
+    }
+  ],
+  "records": [
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 6,
+      "widthsMm": [
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-ee64e21263b94d89"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 8,
+      "widthsMm": [
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-a957c246606cd1a8"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 9,
+      "widthsMm": [
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-5a209e5500967dfd"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 10,
+      "widthsMm": [
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        210,
+        220,
+        230,
+        240,
+        250
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-97e7a8f5a6dab229"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 11,
+      "widthsMm": [
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-41f6f6af5e32f0ea"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 12,
+      "widthsMm": [
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        210,
+        220,
+        230,
+        240,
+        250
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-b6c79e22a1840c65"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 13,
+      "widthsMm": [
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-83ea57acbfc7a59c"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 14,
+      "widthsMm": [
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-9ef309268d66bd1d"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 15,
+      "widthsMm": [
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        210,
+        220,
+        230,
+        240,
+        250
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-6c39f439a26198bb"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 16,
+      "widthsMm": [
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        210,
+        220,
+        230,
+        240,
+        250
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-5191a8a059af0ff1"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 18,
+      "widthsMm": [
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-1fcec407de2b141c"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 19,
+      "widthsMm": [
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-d1847f1340e58f34"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 20,
+      "widthsMm": [
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        210,
+        220,
+        230,
+        240,
+        250
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-ccba2280aee268fc"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 22,
+      "widthsMm": [
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-09ab71efcbf09f4e"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 25,
+      "widthsMm": [
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-baed22e05bf49545"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 28,
+      "widthsMm": [
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-008247bd49a72566"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 30,
+      "widthsMm": [
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-324dce37488c0707"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 32,
+      "widthsMm": [
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-50037140416c22e7"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 35,
+      "widthsMm": [
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-53eae3ce2681575c"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 40,
+      "widthsMm": [
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-d125409a583d6239"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 45,
+      "widthsMm": [
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-5011cb0d1414ba33"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 50,
+      "widthsMm": [
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-af0498c47cd0ac4a"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 55,
+      "widthsMm": [
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-6d48c86f0fabd942"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 60,
+      "widthsMm": [
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-a04b595cf6a5a8f9"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 65,
+      "widthsMm": [
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-95df4bf29b13885e"
+    },
+    {
+      "sourceId": "shinjin-s45c",
+      "grades": [
+        "S45C"
+      ],
+      "product": "SJ S45C 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 70,
+      "widthsMm": [
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1240,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-7c2ae797dcf45e1d"
+    },
+    {
+      "sourceId": "shinjin-long",
+      "grades": [
+        "S45C",
+        "SS400"
+      ],
+      "product": "SJ 롱스틸",
+      "kind": "width-cut",
+      "thicknessMm": 8,
+      "widthsMm": [
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100
+      ],
+      "lengthMinMm": 1240,
+      "lengthMaxMm": 3200,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-b8b9c13c59f65121"
+    },
+    {
+      "sourceId": "shinjin-long",
+      "grades": [
+        "S45C",
+        "SS400"
+      ],
+      "product": "SJ 롱스틸",
+      "kind": "width-cut",
+      "thicknessMm": 10,
+      "widthsMm": [
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100
+      ],
+      "lengthMinMm": 1240,
+      "lengthMaxMm": 3200,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-67083a5687ec3e14"
+    },
+    {
+      "sourceId": "shinjin-long",
+      "grades": [
+        "S45C",
+        "SS400"
+      ],
+      "product": "SJ 롱스틸",
+      "kind": "width-cut",
+      "thicknessMm": 12,
+      "widthsMm": [
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100
+      ],
+      "lengthMinMm": 1240,
+      "lengthMaxMm": 3200,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-ac040689ac49f7bf"
+    },
+    {
+      "sourceId": "shinjin-long",
+      "grades": [
+        "S45C",
+        "SS400"
+      ],
+      "product": "SJ 롱스틸",
+      "kind": "width-cut",
+      "thicknessMm": 15,
+      "widthsMm": [
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100
+      ],
+      "lengthMinMm": 1240,
+      "lengthMaxMm": 3200,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-a0ad7a47c158c3fc"
+    },
+    {
+      "sourceId": "shinjin-long",
+      "grades": [
+        "S45C",
+        "SS400"
+      ],
+      "product": "SJ 롱스틸",
+      "kind": "width-cut",
+      "thicknessMm": 16,
+      "widthsMm": [
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100
+      ],
+      "lengthMinMm": 1240,
+      "lengthMaxMm": 3200,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-f3a436d8f3b8da08"
+    },
+    {
+      "sourceId": "shinjin-long",
+      "grades": [
+        "S45C",
+        "SS400"
+      ],
+      "product": "SJ 롱스틸",
+      "kind": "width-cut",
+      "thicknessMm": 20,
+      "widthsMm": [
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100
+      ],
+      "lengthMinMm": 1240,
+      "lengthMaxMm": 3200,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-186837dda8921413"
+    },
+    {
+      "sourceId": "shinjin-long",
+      "grades": [
+        "S45C",
+        "SS400"
+      ],
+      "product": "SJ 롱스틸",
+      "kind": "width-cut",
+      "thicknessMm": 25,
+      "widthsMm": [
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100
+      ],
+      "lengthMinMm": 1240,
+      "lengthMaxMm": 3200,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-da9b1dc258626cea"
+    },
+    {
+      "sourceId": "shinjin-long",
+      "grades": [
+        "S45C",
+        "SS400"
+      ],
+      "product": "SJ 롱스틸",
+      "kind": "width-cut",
+      "thicknessMm": 30,
+      "widthsMm": [
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100
+      ],
+      "lengthMinMm": 1240,
+      "lengthMaxMm": 3200,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": false,
+      "id": "stock-29350940a8d1d85e"
+    },
+    {
+      "sourceId": "shinjin-skd11",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SJ SKD11 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 6.3,
+      "widthsMm": [
+        20.3,
+        25.3,
+        30.3,
+        35.3,
+        40.3,
+        45.3,
+        50.3,
+        55.3,
+        60.3,
+        65.3,
+        70.3,
+        75.3,
+        80.3,
+        85.3,
+        90.3,
+        95.3,
+        100.3
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1210,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "소수점 호칭규격: 정수 추천 규칙에 맞지 않아 제외",
+      "priceReview": false,
+      "id": "stock-f4de4f4f1b8181cb"
+    },
+    {
+      "sourceId": "shinjin-skd11",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SJ SKD11 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 8.3,
+      "widthsMm": [
+        20.3,
+        25.3,
+        30.3,
+        35.3,
+        40.3,
+        45.3,
+        50.3,
+        55.3,
+        60.3,
+        65.3,
+        70.3,
+        75.3,
+        80.3,
+        85.3,
+        90.3,
+        95.3,
+        100.3,
+        110.3,
+        120.3,
+        130.3,
+        140.3,
+        150.3
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1210,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "소수점 호칭규격: 정수 추천 규칙에 맞지 않아 제외",
+      "priceReview": false,
+      "id": "stock-213169ce55910e21"
+    },
+    {
+      "sourceId": "shinjin-skd11",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SJ SKD11 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 10.3,
+      "widthsMm": [
+        20.3,
+        25.3,
+        30.3,
+        35.3,
+        40.3,
+        45.3,
+        50.3,
+        55.3,
+        60.3,
+        65.3,
+        70.3,
+        75.3,
+        80.3,
+        85.3,
+        90.3,
+        95.3,
+        100.3,
+        110.3,
+        120.3,
+        130.3,
+        140.3,
+        150.3,
+        160.3,
+        170.3,
+        180.3,
+        190.3,
+        200.3
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1210,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "소수점 호칭규격: 정수 추천 규칙에 맞지 않아 제외",
+      "priceReview": false,
+      "id": "stock-c74f2d7d37f65a89"
+    },
+    {
+      "sourceId": "shinjin-skd11",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SJ SKD11 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 12.3,
+      "widthsMm": [
+        20.3,
+        25.3,
+        30.3,
+        35.3,
+        40.3,
+        45.3,
+        50.3,
+        55.3,
+        60.3,
+        65.3,
+        70.3,
+        75.3,
+        80.3,
+        85.3,
+        90.3,
+        95.3,
+        100.3,
+        110.3,
+        120.3,
+        130.3,
+        140.3,
+        150.3,
+        160.3,
+        170.3,
+        180.3,
+        190.3,
+        200.3
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1210,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "소수점 호칭규격: 정수 추천 규칙에 맞지 않아 제외",
+      "priceReview": false,
+      "id": "stock-86621dc085567075"
+    },
+    {
+      "sourceId": "shinjin-skd11",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SJ SKD11 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 13.3,
+      "widthsMm": [
+        20.3,
+        25.3,
+        30.3,
+        35.3,
+        40.3,
+        45.3,
+        50.3,
+        55.3,
+        60.3,
+        65.3,
+        70.3,
+        75.3,
+        80.3,
+        85.3,
+        90.3,
+        95.3,
+        100.3,
+        110.3,
+        120.3,
+        130.3,
+        140.3,
+        150.3,
+        160.3,
+        170.3,
+        180.3,
+        190.3,
+        200.3
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1210,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "소수점 호칭규격: 정수 추천 규칙에 맞지 않아 제외",
+      "priceReview": false,
+      "id": "stock-c72e84b56ac01a84"
+    },
+    {
+      "sourceId": "shinjin-skd11",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SJ SKD11 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 15.3,
+      "widthsMm": [
+        20.3,
+        25.3,
+        30.3,
+        35.3,
+        40.3,
+        45.3,
+        50.3,
+        55.3,
+        60.3,
+        65.3,
+        70.3,
+        75.3,
+        80.3,
+        85.3,
+        90.3,
+        95.3,
+        100.3,
+        110.3,
+        120.3,
+        130.3,
+        140.3,
+        150.3,
+        160.3,
+        170.3,
+        180.3,
+        190.3,
+        200.3
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1210,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "소수점 호칭규격: 정수 추천 규칙에 맞지 않아 제외",
+      "priceReview": false,
+      "id": "stock-5360e186722735c6"
+    },
+    {
+      "sourceId": "shinjin-skd11",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SJ SKD11 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 16.3,
+      "widthsMm": [
+        20.3,
+        25.3,
+        30.3,
+        35.3,
+        40.3,
+        45.3,
+        50.3,
+        55.3,
+        60.3,
+        65.3,
+        70.3,
+        75.3,
+        80.3,
+        85.3,
+        90.3,
+        95.3,
+        100.3,
+        110.3,
+        120.3,
+        130.3,
+        140.3,
+        150.3,
+        160.3,
+        170.3,
+        180.3,
+        190.3,
+        200.3
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1210,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "소수점 호칭규격: 정수 추천 규칙에 맞지 않아 제외",
+      "priceReview": false,
+      "id": "stock-46e50bea8116cf99"
+    },
+    {
+      "sourceId": "shinjin-skd11",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SJ SKD11 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 18.3,
+      "widthsMm": [
+        20.3,
+        25.3,
+        30.3,
+        35.3,
+        40.3,
+        45.3,
+        50.3,
+        55.3,
+        60.3,
+        65.3,
+        70.3,
+        75.3,
+        80.3,
+        85.3,
+        90.3,
+        95.3,
+        100.3,
+        110.3,
+        120.3,
+        130.3,
+        140.3,
+        150.3,
+        160.3,
+        170.3,
+        180.3,
+        190.3,
+        200.3
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1210,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "소수점 호칭규격: 정수 추천 규칙에 맞지 않아 제외",
+      "priceReview": false,
+      "id": "stock-7494c338541f3d57"
+    },
+    {
+      "sourceId": "shinjin-skd11",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SJ SKD11 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 19.3,
+      "widthsMm": [
+        20.3,
+        25.3,
+        30.3,
+        35.3,
+        40.3,
+        45.3,
+        50.3,
+        55.3,
+        60.3,
+        65.3,
+        70.3,
+        75.3,
+        80.3,
+        85.3,
+        90.3,
+        95.3,
+        100.3,
+        110.3,
+        120.3,
+        130.3,
+        140.3,
+        150.3,
+        160.3,
+        170.3,
+        180.3,
+        190.3,
+        200.3
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1210,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "소수점 호칭규격: 정수 추천 규칙에 맞지 않아 제외",
+      "priceReview": false,
+      "id": "stock-c0117cf75b29704b"
+    },
+    {
+      "sourceId": "shinjin-skd11",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SJ SKD11 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 20.3,
+      "widthsMm": [
+        20.3,
+        25.3,
+        30.3,
+        35.3,
+        40.3,
+        45.3,
+        50.3,
+        55.3,
+        60.3,
+        65.3,
+        70.3,
+        75.3,
+        80.3,
+        85.3,
+        90.3,
+        95.3,
+        100.3,
+        110.3,
+        120.3,
+        130.3,
+        140.3,
+        150.3,
+        160.3,
+        170.3,
+        180.3,
+        190.3,
+        200.3
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1210,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "소수점 호칭규격: 정수 추천 규칙에 맞지 않아 제외",
+      "priceReview": false,
+      "id": "stock-0092b2544c3f60f3"
+    },
+    {
+      "sourceId": "shinjin-skd11",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SJ SKD11 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 22.3,
+      "widthsMm": [
+        25.3,
+        30.3,
+        35.3,
+        40.3,
+        45.3,
+        50.3,
+        55.3,
+        60.3,
+        65.3,
+        70.3,
+        75.3,
+        80.3,
+        85.3,
+        90.3,
+        95.3,
+        100.3,
+        110.3,
+        120.3,
+        130.3,
+        140.3,
+        150.3,
+        160.3,
+        170.3,
+        180.3,
+        190.3,
+        200.3
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1210,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "소수점 호칭규격: 정수 추천 규칙에 맞지 않아 제외",
+      "priceReview": false,
+      "id": "stock-1498fdfc98dd4de1"
+    },
+    {
+      "sourceId": "shinjin-skd11",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SJ SKD11 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 25.3,
+      "widthsMm": [
+        25.3,
+        30.3,
+        35.3,
+        40.3,
+        45.3,
+        50.3,
+        55.3,
+        60.3,
+        65.3,
+        70.3,
+        75.3,
+        80.3,
+        85.3,
+        90.3,
+        95.3,
+        100.3,
+        110.3,
+        120.3,
+        130.3,
+        140.3,
+        150.3,
+        160.3,
+        170.3,
+        180.3,
+        190.3,
+        200.3
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1210,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "소수점 호칭규격: 정수 추천 규칙에 맞지 않아 제외",
+      "priceReview": false,
+      "id": "stock-8382546021b0f69b"
+    },
+    {
+      "sourceId": "shinjin-skd11",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SJ SKD11 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 28.3,
+      "widthsMm": [
+        30.3,
+        35.3,
+        40.3,
+        45.3,
+        50.3,
+        55.3,
+        60.3,
+        65.3,
+        70.3,
+        75.3,
+        80.3,
+        85.3,
+        90.3,
+        95.3,
+        100.3,
+        110.3,
+        120.3,
+        130.3,
+        140.3,
+        150.3,
+        160.3,
+        170.3,
+        180.3,
+        190.3,
+        200.3
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1210,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "소수점 호칭규격: 정수 추천 규칙에 맞지 않아 제외",
+      "priceReview": false,
+      "id": "stock-f7d33c4db9257e98"
+    },
+    {
+      "sourceId": "shinjin-skd11",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SJ SKD11 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 32.3,
+      "widthsMm": [
+        35.3,
+        40.3,
+        45.3,
+        50.3,
+        55.3,
+        60.3,
+        65.3,
+        70.3,
+        75.3,
+        80.3,
+        85.3,
+        90.3,
+        95.3,
+        100.3
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1210,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "소수점 호칭규격: 정수 추천 규칙에 맞지 않아 제외",
+      "priceReview": false,
+      "id": "stock-24fe5a640e234feb"
+    },
+    {
+      "sourceId": "shinjin-skd11",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SJ SKD11 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 38.3,
+      "widthsMm": [
+        40.3,
+        45.3,
+        50.3,
+        55.3,
+        60.3,
+        65.3,
+        70.3,
+        75.3,
+        80.3,
+        85.3,
+        90.3,
+        95.3,
+        100.3
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1210,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "소수점 호칭규격: 정수 추천 규칙에 맞지 않아 제외",
+      "priceReview": false,
+      "id": "stock-1ee0d7cbea183179"
+    },
+    {
+      "sourceId": "shinjin-skd11",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SJ SKD11 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 45.3,
+      "widthsMm": [
+        45.3,
+        50.3,
+        55.3,
+        60.3,
+        65.3,
+        70.3,
+        75.3,
+        80.3,
+        85.3,
+        90.3,
+        95.3,
+        100.3
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1210,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "소수점 호칭규격: 정수 추천 규칙에 맞지 않아 제외",
+      "priceReview": false,
+      "id": "stock-90bcf06abac1102f"
+    },
+    {
+      "sourceId": "shinjin-skd11",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SJ SKD11 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 50.3,
+      "widthsMm": [
+        50.3,
+        55.3,
+        60.3,
+        65.3,
+        70.3,
+        75.3,
+        80.3,
+        85.3,
+        90.3,
+        95.3,
+        100.3
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": 1210,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "소수점 호칭규격: 정수 추천 규칙에 맞지 않아 제외",
+      "priceReview": false,
+      "id": "stock-838a6e4131f76e65"
+    },
+    {
+      "sourceId": "shinjin-wide",
+      "grades": [
+        "S45C",
+        "SS400"
+      ],
+      "product": "SJ 광폭 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 8,
+      "widthsMm": [
+        310,
+        320,
+        330,
+        340,
+        350,
+        360,
+        370,
+        380,
+        390,
+        400,
+        410,
+        420,
+        430,
+        440,
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530,
+        540,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620,
+        630,
+        640,
+        650,
+        660,
+        670,
+        680,
+        690,
+        700
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": null,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "주문 길이의 상한이 공개되지 않아 공급처 확인 필요",
+      "priceReview": false,
+      "id": "stock-42835c4588d158f0"
+    },
+    {
+      "sourceId": "shinjin-wide",
+      "grades": [
+        "S45C",
+        "SS400"
+      ],
+      "product": "SJ 광폭 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 9,
+      "widthsMm": [
+        310,
+        320,
+        330,
+        340,
+        350,
+        360,
+        370,
+        380,
+        390,
+        400,
+        410,
+        420,
+        430,
+        440,
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530,
+        540,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620,
+        630,
+        640,
+        650,
+        660,
+        670,
+        680,
+        690,
+        700
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": null,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "주문 길이의 상한이 공개되지 않아 공급처 확인 필요",
+      "priceReview": false,
+      "id": "stock-0ff6197e97a3964d"
+    },
+    {
+      "sourceId": "shinjin-wide",
+      "grades": [
+        "S45C",
+        "SS400"
+      ],
+      "product": "SJ 광폭 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 10,
+      "widthsMm": [
+        310,
+        320,
+        330,
+        340,
+        350,
+        360,
+        370,
+        380,
+        390,
+        400,
+        410,
+        420,
+        430,
+        440,
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530,
+        540,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620,
+        630,
+        640,
+        650,
+        660,
+        670,
+        680,
+        690,
+        700
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": null,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "주문 길이의 상한이 공개되지 않아 공급처 확인 필요",
+      "priceReview": false,
+      "id": "stock-ca72ff59820ac5a5"
+    },
+    {
+      "sourceId": "shinjin-wide",
+      "grades": [
+        "S45C",
+        "SS400"
+      ],
+      "product": "SJ 광폭 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 12,
+      "widthsMm": [
+        310,
+        320,
+        330,
+        340,
+        350,
+        360,
+        370,
+        380,
+        390,
+        400,
+        410,
+        420,
+        430,
+        440,
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530,
+        540,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620,
+        630,
+        640,
+        650,
+        660,
+        670,
+        680,
+        690,
+        700
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": null,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "주문 길이의 상한이 공개되지 않아 공급처 확인 필요",
+      "priceReview": false,
+      "id": "stock-24769679fcd03ead"
+    },
+    {
+      "sourceId": "shinjin-wide",
+      "grades": [
+        "S45C",
+        "SS400"
+      ],
+      "product": "SJ 광폭 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 14,
+      "widthsMm": [
+        310,
+        320,
+        330,
+        340,
+        350,
+        360,
+        370,
+        380,
+        390,
+        400,
+        410,
+        420,
+        430,
+        440,
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530,
+        540,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620,
+        630,
+        640,
+        650,
+        660,
+        670,
+        680,
+        690,
+        700
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": null,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "주문 길이의 상한이 공개되지 않아 공급처 확인 필요",
+      "priceReview": false,
+      "id": "stock-cd3cc8a8ff1b3d64"
+    },
+    {
+      "sourceId": "shinjin-wide",
+      "grades": [
+        "S45C",
+        "SS400"
+      ],
+      "product": "SJ 광폭 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 15,
+      "widthsMm": [
+        310,
+        320,
+        330,
+        340,
+        350,
+        360,
+        370,
+        380,
+        390,
+        400,
+        410,
+        420,
+        430,
+        440,
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530,
+        540,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620,
+        630,
+        640,
+        650,
+        660,
+        670,
+        680,
+        690,
+        700
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": null,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "주문 길이의 상한이 공개되지 않아 공급처 확인 필요",
+      "priceReview": false,
+      "id": "stock-24b5319c3f29fc7b"
+    },
+    {
+      "sourceId": "shinjin-wide",
+      "grades": [
+        "S45C",
+        "SS400"
+      ],
+      "product": "SJ 광폭 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 16,
+      "widthsMm": [
+        310,
+        320,
+        330,
+        340,
+        350,
+        360,
+        370,
+        380,
+        390,
+        400,
+        410,
+        420,
+        430,
+        440,
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530,
+        540,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620,
+        630,
+        640,
+        650,
+        660,
+        670,
+        680,
+        690,
+        700
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": null,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "주문 길이의 상한이 공개되지 않아 공급처 확인 필요",
+      "priceReview": false,
+      "id": "stock-facd583e3fd3dcbe"
+    },
+    {
+      "sourceId": "shinjin-wide",
+      "grades": [
+        "S45C",
+        "SS400"
+      ],
+      "product": "SJ 광폭 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 18,
+      "widthsMm": [
+        310,
+        320,
+        330,
+        340,
+        350,
+        360,
+        370,
+        380,
+        390,
+        400,
+        410,
+        420,
+        430,
+        440,
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530,
+        540,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620,
+        630,
+        640,
+        650,
+        660,
+        670,
+        680,
+        690,
+        700
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": null,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "주문 길이의 상한이 공개되지 않아 공급처 확인 필요",
+      "priceReview": false,
+      "id": "stock-2e405d915098cad8"
+    },
+    {
+      "sourceId": "shinjin-wide",
+      "grades": [
+        "S45C",
+        "SS400"
+      ],
+      "product": "SJ 광폭 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 20,
+      "widthsMm": [
+        310,
+        320,
+        330,
+        340,
+        350,
+        360,
+        370,
+        380,
+        390,
+        400,
+        410,
+        420,
+        430,
+        440,
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530,
+        540,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620,
+        630,
+        640,
+        650,
+        660,
+        670,
+        680,
+        690,
+        700
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": null,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "주문 길이의 상한이 공개되지 않아 공급처 확인 필요",
+      "priceReview": false,
+      "id": "stock-c2166b07a26ff595"
+    },
+    {
+      "sourceId": "shinjin-wide",
+      "grades": [
+        "S45C",
+        "SS400"
+      ],
+      "product": "SJ 광폭 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 22,
+      "widthsMm": [
+        310,
+        320,
+        330,
+        340,
+        350,
+        360,
+        370,
+        380,
+        390,
+        400,
+        410,
+        420,
+        430,
+        440,
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530,
+        540,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620,
+        630,
+        640,
+        650,
+        660,
+        670,
+        680,
+        690,
+        700
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": null,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "주문 길이의 상한이 공개되지 않아 공급처 확인 필요",
+      "priceReview": false,
+      "id": "stock-931a084791062501"
+    },
+    {
+      "sourceId": "shinjin-wide",
+      "grades": [
+        "S45C",
+        "SS400"
+      ],
+      "product": "SJ 광폭 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 25,
+      "widthsMm": [
+        310,
+        320,
+        330,
+        340,
+        350,
+        360,
+        370,
+        380,
+        390,
+        400,
+        410,
+        420,
+        430,
+        440,
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530,
+        540,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620,
+        630,
+        640,
+        650,
+        660,
+        670,
+        680,
+        690,
+        700
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": null,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "주문 길이의 상한이 공개되지 않아 공급처 확인 필요",
+      "priceReview": false,
+      "id": "stock-9e6be138c2aa60ff"
+    },
+    {
+      "sourceId": "shinjin-wide",
+      "grades": [
+        "S45C",
+        "SS400"
+      ],
+      "product": "SJ 광폭 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 28,
+      "widthsMm": [
+        310,
+        320,
+        330,
+        340,
+        350,
+        360,
+        370,
+        380,
+        390,
+        400,
+        410,
+        420,
+        430,
+        440,
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530,
+        540,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620,
+        630,
+        640,
+        650,
+        660,
+        670,
+        680,
+        690,
+        700
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": null,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "주문 길이의 상한이 공개되지 않아 공급처 확인 필요",
+      "priceReview": false,
+      "id": "stock-c33b2cb9273a9099"
+    },
+    {
+      "sourceId": "shinjin-wide",
+      "grades": [
+        "S45C",
+        "SS400"
+      ],
+      "product": "SJ 광폭 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 30,
+      "widthsMm": [
+        310,
+        320,
+        330,
+        340,
+        350,
+        360,
+        370,
+        380,
+        390,
+        400,
+        410,
+        420,
+        430,
+        440,
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530,
+        540,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620,
+        630,
+        640,
+        650,
+        660,
+        670,
+        680,
+        690,
+        700
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": null,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "주문 길이의 상한이 공개되지 않아 공급처 확인 필요",
+      "priceReview": false,
+      "id": "stock-c83057498f67ce3e"
+    },
+    {
+      "sourceId": "shinjin-wide",
+      "grades": [
+        "S45C",
+        "SS400"
+      ],
+      "product": "SJ 광폭 규격 플레이트",
+      "kind": "width-cut",
+      "thicknessMm": 32,
+      "widthsMm": [
+        310,
+        320,
+        330,
+        340,
+        350,
+        360,
+        370,
+        380,
+        390,
+        400,
+        410,
+        420,
+        430,
+        440,
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530,
+        540,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620,
+        630,
+        640,
+        650,
+        660,
+        670,
+        680,
+        690,
+        700
+      ],
+      "lengthMinMm": 5,
+      "lengthMaxMm": null,
+      "cutStepMm": 1,
+      "autoRecommend": false,
+      "exclusionReason": "주문 길이의 상한이 공개되지 않아 공급처 확인 필요",
+      "priceReview": false,
+      "id": "stock-99e0b7ad2d255651"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 10,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 60,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-20358fbfc8575e8e"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 10,
+      "widthsMm": [
+        60,
+        80
+      ],
+      "lengthMm": 80,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-c365c05cd1f7bee5"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 10,
+      "widthsMm": [
+        80,
+        100
+      ],
+      "lengthMm": 100,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-2e71df1b7f7482b7"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 10,
+      "widthsMm": [
+        80,
+        100,
+        125
+      ],
+      "lengthMm": 125,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-98b20986ba59a10d"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 10,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 150,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-55a3527a30b222dc"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 10,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        160
+      ],
+      "lengthMm": 160,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-d0d28d523a03662d"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 10,
+      "widthsMm": [
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 180,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-ad967a452b9c0d02"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 10,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150,
+        160
+      ],
+      "lengthMm": 200,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-94d7d9e032f67967"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 10,
+      "widthsMm": [
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 210,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-7c0f019330370326"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 10,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150,
+        160
+      ],
+      "lengthMm": 250,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-76c030825402cc7d"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 10,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160
+      ],
+      "lengthMm": 300,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-bbf9f2d8de7f977a"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 10,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160
+      ],
+      "lengthMm": 350,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-8f73761fd0f4c850"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 10,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160
+      ],
+      "lengthMm": 400,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-a1fc0ca58669ea01"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 10,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160
+      ],
+      "lengthMm": 450,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-7c95e30663d798f6"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 10,
+      "widthsMm": [
+        60,
+        80,
+        100,
+        125,
+        150,
+        160
+      ],
+      "lengthMm": 500,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-0dc812580371fb5e"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 13,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 60,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-1a9b7e423a07d815"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 13,
+      "widthsMm": [
+        60,
+        80
+      ],
+      "lengthMm": 80,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-da35c39e2e0cd505"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 13,
+      "widthsMm": [
+        80,
+        100
+      ],
+      "lengthMm": 100,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-69e7db2b53950162"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 13,
+      "widthsMm": [
+        80,
+        100,
+        125
+      ],
+      "lengthMm": 125,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-2d4bc861baa5d467"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 13,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 150,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-9d8d86ba470b5fb8"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 13,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        160
+      ],
+      "lengthMm": 160,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-85a56034b7a9f8f8"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 13,
+      "widthsMm": [
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 180,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-3f21c362ca5159d2"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 13,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150,
+        160,
+        200
+      ],
+      "lengthMm": 200,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-b8151ea2af6fb4a6"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 13,
+      "widthsMm": [
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 210,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-bd7a00d5868d79a4"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 13,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150,
+        160,
+        200,
+        250
+      ],
+      "lengthMm": 250,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-bd6cc12e6357d4c7"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 13,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 300,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-e84a5ded30592b7c"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 13,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 350,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-857149ffb6e41d9c"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 13,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 400,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-82eec220cf263f79"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 13,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 450,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-ca3fd168ebeb011e"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 13,
+      "widthsMm": [
+        60,
+        80,
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 500,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-88fb1e491db2e55a"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 15,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 60,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-1689029df5924ccd"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 15,
+      "widthsMm": [
+        60,
+        80
+      ],
+      "lengthMm": 80,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-9a10bd2384db4260"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 15,
+      "widthsMm": [
+        80,
+        100
+      ],
+      "lengthMm": 100,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-c4b53c703c370c23"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 15,
+      "widthsMm": [
+        80,
+        100,
+        125
+      ],
+      "lengthMm": 125,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-d0b40f9aa4f7b3de"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 15,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 150,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-45238b850e32d04f"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 15,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        160
+      ],
+      "lengthMm": 160,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-80bae0952670340c"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 15,
+      "widthsMm": [
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 180,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-40c01081ee0dbd00"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 15,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150,
+        160,
+        200
+      ],
+      "lengthMm": 200,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-a7795a180949a5b2"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 15,
+      "widthsMm": [
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 210,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-310af35a8ec77c9d"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 15,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150,
+        160,
+        200,
+        250
+      ],
+      "lengthMm": 250,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-2bde500611e621ea"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 15,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 300,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-4476f72af8aed0d0"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 15,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 350,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-071655ce686147f7"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 15,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 400,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-0e82cac6499e9c42"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 15,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 450,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-7bc71e0175db7bcb"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 15,
+      "widthsMm": [
+        60,
+        80,
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 500,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-c054d76bf1e6c81c"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 16,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 60,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-1186be7f8b725796"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 16,
+      "widthsMm": [
+        60,
+        80
+      ],
+      "lengthMm": 80,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-58c0e57bba279f0e"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 16,
+      "widthsMm": [
+        80,
+        100
+      ],
+      "lengthMm": 100,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-e1f521bb8b35aab0"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 16,
+      "widthsMm": [
+        80,
+        100,
+        125
+      ],
+      "lengthMm": 125,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-7d41466a14bc0611"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 16,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 150,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-f56f4cdc4608b052"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 16,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        160
+      ],
+      "lengthMm": 160,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-e22f6974b3ee46fc"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 16,
+      "widthsMm": [
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 180,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-2b5c087c36f063a8"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 16,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150,
+        160,
+        200
+      ],
+      "lengthMm": 200,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-ce45f9255a041189"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 16,
+      "widthsMm": [
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 210,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-f330d29460fbc8ad"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 16,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150,
+        160,
+        200,
+        250
+      ],
+      "lengthMm": 250,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-784fa33138b2b885"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 16,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 300,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-e94d28632b65c972"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 16,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 350,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-140dc0f4232bdc7d"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 16,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 400,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-266b88a44957045d"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 16,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 450,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-834a8ab67ef3c20e"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 16,
+      "widthsMm": [
+        60,
+        80,
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 500,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-fc576ed44cb169ab"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 20,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 60,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-ee93afc7b616f81f"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 20,
+      "widthsMm": [
+        60,
+        80
+      ],
+      "lengthMm": 80,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-44d46724f921d329"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 20,
+      "widthsMm": [
+        80,
+        100
+      ],
+      "lengthMm": 100,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-ffd29c6e7e75a667"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 20,
+      "widthsMm": [
+        80,
+        100,
+        125
+      ],
+      "lengthMm": 125,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-e3dae675e36f19f4"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 20,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 150,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-ca534d5e634714aa"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 20,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        160
+      ],
+      "lengthMm": 160,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-a9004ed1a455c207"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 20,
+      "widthsMm": [
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 180,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-6acb2f5213c83319"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 20,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150,
+        160,
+        200
+      ],
+      "lengthMm": 200,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-4c1227a5dd18e38f"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 20,
+      "widthsMm": [
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 210,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-beccf6bb5cb360bb"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 20,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150,
+        160,
+        200,
+        250
+      ],
+      "lengthMm": 250,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-625c30438dcc642f"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 20,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 300,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-674e3c61f1edebe1"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 20,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 350,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-bc38f0f41993d479"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 20,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 400,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-e518267629cbc4b4"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 20,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 450,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-27072ceb9efa43e6"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 20,
+      "widthsMm": [
+        60,
+        80,
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 500,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-cbcbf0c132878002"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 22,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 60,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-17827f2d8534a79c"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 22,
+      "widthsMm": [
+        60,
+        80
+      ],
+      "lengthMm": 80,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-ae2934e49e638a88"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 22,
+      "widthsMm": [
+        80,
+        100
+      ],
+      "lengthMm": 100,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-aa795722932d8c0f"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 22,
+      "widthsMm": [
+        80,
+        100,
+        125
+      ],
+      "lengthMm": 125,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-215375685c49ce9d"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 22,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 150,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-17297bbe564b952f"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 22,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        160
+      ],
+      "lengthMm": 160,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-b88a750841a1f2c8"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 22,
+      "widthsMm": [
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 180,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-37ff2b76dd09fb4f"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 22,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150,
+        160,
+        200
+      ],
+      "lengthMm": 200,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-99423250038a6f95"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 22,
+      "widthsMm": [
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 210,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-e118b2ed80ba4b37"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 22,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150,
+        160,
+        200,
+        250
+      ],
+      "lengthMm": 250,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-e3e2da7045349387"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 22,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 300,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-9b4689d1df2233c2"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 22,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 350,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-5dc1fc74ee5271be"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 22,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 400,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-a303a6b9b4892ea8"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 22,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 450,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-70c4011dd4b5414b"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 22,
+      "widthsMm": [
+        60,
+        80,
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 500,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-f9467e5bcaefb5ee"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 25,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 60,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-c52f7c9cdc514cf3"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 25,
+      "widthsMm": [
+        60,
+        80
+      ],
+      "lengthMm": 80,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-69d2e13dd7a356a9"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 25,
+      "widthsMm": [
+        80,
+        100
+      ],
+      "lengthMm": 100,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-7430b3f823d14255"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 25,
+      "widthsMm": [
+        80,
+        100,
+        125
+      ],
+      "lengthMm": 125,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-e224496e522a03b3"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 25,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 150,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-54eac9ea09cfe1b4"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 25,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        160
+      ],
+      "lengthMm": 160,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-f71c046ea27f3454"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 25,
+      "widthsMm": [
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 180,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-d4c6f6c41b277749"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 25,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150,
+        160,
+        200
+      ],
+      "lengthMm": 200,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-9001a2041c627dff"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 25,
+      "widthsMm": [
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 210,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-c12a1f8a3f5d1551"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 25,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150,
+        160,
+        200,
+        250
+      ],
+      "lengthMm": 250,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-f086bc9e04495e5b"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 25,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 300,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-68ff41fe1844d10c"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 25,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 350,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-02bf67d0dd9a3d8f"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 25,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 400,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-f551d6f43ce1ef83"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 25,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 450,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-d6ec52dd983e3654"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 25,
+      "widthsMm": [
+        60,
+        80,
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 500,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-7ef39d18e3dafd84"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 30,
+      "widthsMm": [
+        80
+      ],
+      "lengthMm": 80,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-76e4bc13918a7d4e"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 30,
+      "widthsMm": [
+        80,
+        100
+      ],
+      "lengthMm": 100,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-2fa943ee1bc70965"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 30,
+      "widthsMm": [
+        80,
+        100,
+        125
+      ],
+      "lengthMm": 125,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-3ee73ed0c9dc7dc2"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 30,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 150,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-de7cb04fca5b5468"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 30,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        160
+      ],
+      "lengthMm": 160,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-4e074d873a13301b"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 30,
+      "widthsMm": [
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 180,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-e4e839d8d2cf4c39"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 30,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150,
+        160,
+        200
+      ],
+      "lengthMm": 200,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-79993edf8c07a5d4"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 30,
+      "widthsMm": [
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 210,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-3b8abfc353595991"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 30,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150,
+        160,
+        200,
+        250
+      ],
+      "lengthMm": 250,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-5c849b82ccbf750f"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 30,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 300,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-ebbe56f5a636e058"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 30,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 350,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-9b42849bdb255166"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 30,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 400,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-8ea0cb4fed2cb880"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 30,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 450,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-2f78cff44732093a"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 30,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 500,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-02bf368eb3292368"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 35,
+      "widthsMm": [
+        80
+      ],
+      "lengthMm": 80,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-2c655f4d83967a3e"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 35,
+      "widthsMm": [
+        80,
+        100
+      ],
+      "lengthMm": 100,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-c31e9472df29b616"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 35,
+      "widthsMm": [
+        80,
+        100,
+        125
+      ],
+      "lengthMm": 125,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-366d4f96eb0b9c63"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 35,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 150,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-744ec25ff6674a27"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 35,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        160
+      ],
+      "lengthMm": 160,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-28d4bc73536d589b"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 35,
+      "widthsMm": [
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 180,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-66bf9319ae736165"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 35,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150,
+        160,
+        200
+      ],
+      "lengthMm": 200,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-d9c65c55192289e4"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 35,
+      "widthsMm": [
+        100,
+        125,
+        150
+      ],
+      "lengthMm": 210,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-4ca754c3182ac9f5"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 35,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150,
+        160,
+        200,
+        250
+      ],
+      "lengthMm": 250,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-275e61dad1cd7cc1"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 35,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 300,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-04bb76b550d2a4eb"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 35,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 350,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-ebe8215700a70380"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 35,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 400,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-7ec86d787c8459b4"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 35,
+      "widthsMm": [
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 450,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-f67fd96a7f450561"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 35,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "lengthMm": 500,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-e062718914727848"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 40,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 160,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-42bdc5591553ab42"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 40,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 200,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-800db602b9273c8e"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 40,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150,
+        160,
+        200,
+        250
+      ],
+      "lengthMm": 250,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-e956cf93cddb08a3"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 40,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 300,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-5ab6ab6360fddbd1"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 40,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 350,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-8b819155856c3832"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 40,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 400,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-320db7cdaa749ce2"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 40,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 450,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-ae74388d35a7d4c3"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 40,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 500,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-af8b7fc51ecb6f00"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 50,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 160,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-b48f400ef20a0c79"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 50,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 200,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-4b60de86481a29b1"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 50,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150,
+        160,
+        200,
+        250
+      ],
+      "lengthMm": 250,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-07328c0ec67ba359"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 50,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 300,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-1f67751878c550b2"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 50,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 350,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-63cf3bec19144c6d"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 50,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 400,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-f5b302b394b074c4"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 50,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 450,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-92f88b4220c9eb63"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 50,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 500,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-812563461b6c03d5"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 60,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 160,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-3ff1a3ea0c091a6c"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 60,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 200,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-1e4d038ec4f88213"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 60,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150,
+        160,
+        200,
+        250
+      ],
+      "lengthMm": 250,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-8a48b352605a9534"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 60,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 300,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-319edc62d096f680"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 60,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 350,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-df4fd25afe9e1190"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 60,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 400,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-b795f9c6b2623d06"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 60,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 450,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-8ab91dfcd106f8b5"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 60,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 500,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-c0131c5cb1ba8b1b"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 70,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 160,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-c58ba2944539679c"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 70,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 200,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-5de80d2b4bc24b81"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 70,
+      "widthsMm": [
+        80,
+        100,
+        125,
+        150,
+        160,
+        200,
+        250
+      ],
+      "lengthMm": 250,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-6a71578df868709e"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 70,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 300,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-fc4cc4dd59c57ee9"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 70,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 350,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-1caacaea2d97890b"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 70,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 400,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-9c6cf26b31ecea82"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 70,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 450,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-0d2a116ada1750dc"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "SKD 마무리 플레이트 표준형",
+      "kind": "fixed",
+      "thicknessMm": 70,
+      "widthsMm": [
+        160
+      ],
+      "lengthMm": 500,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-c5df9a080c7a373e"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 10,
+      "widthsMm": [
+        60
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-e9574e65858c49ac"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 13,
+      "widthsMm": [
+        60
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-bd3bda101c6d77bc"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 15,
+      "widthsMm": [
+        60
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-38b6f0a2e4dd4e4e"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 16,
+      "widthsMm": [
+        60
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-3e9aaa12546a8842"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 20,
+      "widthsMm": [
+        60
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-88b0e6a49d5bc5f8"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 22,
+      "widthsMm": [
+        60
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-7a06a08b662affa9"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 25,
+      "widthsMm": [
+        60
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-e4ab4b422947ffb6"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 10,
+      "widthsMm": [
+        80
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-a4cf20e0763e7f77"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 13,
+      "widthsMm": [
+        80
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-8c67c5cfa06c3abe"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 15,
+      "widthsMm": [
+        80
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-905687e4523db170"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 16,
+      "widthsMm": [
+        80
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-1897d2aeccbb8630"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 20,
+      "widthsMm": [
+        80
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-99d241cff0a01ff9"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 22,
+      "widthsMm": [
+        80
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-9e66d55c5cfb834f"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 25,
+      "widthsMm": [
+        80
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-f865b101eb22fc98"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 30,
+      "widthsMm": [
+        80
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-771e1c433a88a170"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 35,
+      "widthsMm": [
+        80
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-ab713cc855b56d39"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 10,
+      "widthsMm": [
+        100
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-ab0437cd17947bad"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 13,
+      "widthsMm": [
+        100
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-74e3bd08b3a58621"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 15,
+      "widthsMm": [
+        100
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-d3ac359e72d9e47e"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 16,
+      "widthsMm": [
+        100
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-c35c10678f27d262"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 20,
+      "widthsMm": [
+        100
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-64eb5a2a0153f166"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 22,
+      "widthsMm": [
+        100
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-c54ee18a48a02bbb"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 25,
+      "widthsMm": [
+        100
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-93fad83f61fc66d1"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 30,
+      "widthsMm": [
+        100
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-d564a50a44525880"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 35,
+      "widthsMm": [
+        100
+      ],
+      "lengthMinMm": 30,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-0798d91dc3fee9a3"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 10,
+      "widthsMm": [
+        125
+      ],
+      "lengthMinMm": 50,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-f8befec152e14583"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 13,
+      "widthsMm": [
+        125
+      ],
+      "lengthMinMm": 50,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-847270fba4218ec6"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 15,
+      "widthsMm": [
+        125
+      ],
+      "lengthMinMm": 50,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-899396a37c0cc551"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 16,
+      "widthsMm": [
+        125
+      ],
+      "lengthMinMm": 50,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-c61d916b1f0818cb"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 20,
+      "widthsMm": [
+        125
+      ],
+      "lengthMinMm": 50,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-272eab6014c67c77"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 22,
+      "widthsMm": [
+        125
+      ],
+      "lengthMinMm": 50,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-861c27494170be7d"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 25,
+      "widthsMm": [
+        125
+      ],
+      "lengthMinMm": 50,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-8313a24f638a4f37"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 30,
+      "widthsMm": [
+        125
+      ],
+      "lengthMinMm": 50,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-96d10de04ea9f311"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 35,
+      "widthsMm": [
+        125
+      ],
+      "lengthMinMm": 50,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-d6efab552157627c"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 10,
+      "widthsMm": [
+        150
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-4a6a8a3ef2f6ff19"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 13,
+      "widthsMm": [
+        150
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-b84d24d42508b144"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 15,
+      "widthsMm": [
+        150
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-efe03815d618d00d"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 16,
+      "widthsMm": [
+        150
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-3b3d73814ff84e31"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 20,
+      "widthsMm": [
+        150
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-44bf762546d64903"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 22,
+      "widthsMm": [
+        150
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-9f7f9bc097fb19a7"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 25,
+      "widthsMm": [
+        150
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-1837c8b2f2466b52"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 30,
+      "widthsMm": [
+        150
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-80659fdf6663bcf6"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 35,
+      "widthsMm": [
+        150
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-9f02250bfd7be842"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 10,
+      "widthsMm": [
+        160
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-e66d9091b6bda873"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 13,
+      "widthsMm": [
+        160
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-c9bc6651c8177343"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 15,
+      "widthsMm": [
+        160
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-9b5cca95ac2466f0"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 16,
+      "widthsMm": [
+        160
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-2b4716ab105682fd"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 20,
+      "widthsMm": [
+        160
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-73eac4efb7c0aa50"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 22,
+      "widthsMm": [
+        160
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-fdd7bb4e315e2e21"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 25,
+      "widthsMm": [
+        160
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-f1a692b25f688fdd"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 30,
+      "widthsMm": [
+        160
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-f0a9eacacaf578c1"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 35,
+      "widthsMm": [
+        160
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-8d5fd436568a8b3f"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 13,
+      "widthsMm": [
+        200
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-c6ab7e32f4f4fc0f"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 15,
+      "widthsMm": [
+        200
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-a28b2c5a36173330"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 16,
+      "widthsMm": [
+        200
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-718776dec64fc5af"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 20,
+      "widthsMm": [
+        200
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-0938abca06acfddb"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 22,
+      "widthsMm": [
+        200
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-e6e5f01ab8d0db2b"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 25,
+      "widthsMm": [
+        200
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-c3b9280603188e95"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 30,
+      "widthsMm": [
+        200
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-fd53bdf9961bb4ad"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 35,
+      "widthsMm": [
+        200
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-b9d405fe66e25402"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 13,
+      "widthsMm": [
+        250
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-6d40037a0d18bbd0"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 15,
+      "widthsMm": [
+        250
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-a2d2a0d103e10e79"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 16,
+      "widthsMm": [
+        250
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-d30ba17ffa038614"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 20,
+      "widthsMm": [
+        250
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-1340f3e8f4d73dbf"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 22,
+      "widthsMm": [
+        250
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-369d757d414929e4"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 25,
+      "widthsMm": [
+        250
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-1078497566e168e8"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 30,
+      "widthsMm": [
+        250
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-57b63c1dcf4181c1"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 35,
+      "widthsMm": [
+        250
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-2d3958b539e54068"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 13,
+      "widthsMm": [
+        300
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-a27127ab7c80c87b"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 15,
+      "widthsMm": [
+        300
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-f65f659e4fcca2d3"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 16,
+      "widthsMm": [
+        300
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-f80a1ddf71d19ce1"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 20,
+      "widthsMm": [
+        300
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-d965e592fd26dd3c"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 22,
+      "widthsMm": [
+        300
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-0a9153593ce55782"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 25,
+      "widthsMm": [
+        300
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-11fb3ae4b6a87312"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 30,
+      "widthsMm": [
+        300
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-3ed2e582089695bf"
+    },
+    {
+      "sourceId": "misumi-skd",
+      "grades": [
+        "SKD11"
+      ],
+      "product": "S-SKD 마무리 플레이트 자유 사이즈형",
+      "kind": "width-cut",
+      "thicknessMm": 35,
+      "widthsMm": [
+        300
+      ],
+      "lengthMinMm": 101,
+      "lengthMaxMm": 500,
+      "cutStepMm": 1,
+      "autoRecommend": true,
+      "priceReview": true,
+      "id": "stock-1beebf14ceef4af5"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 1,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 150,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-6987be181ab83213"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 1,
+      "widthsMm": [
+        200
+      ],
+      "lengthMm": 100,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-766ebd2960174855"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 2,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 150,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-de96ad38ce010b04"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 2,
+      "widthsMm": [
+        200
+      ],
+      "lengthMm": 100,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-83f857e6e681ef6c"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 3,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 150,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-f928c79448027eb0"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 3,
+      "widthsMm": [
+        200
+      ],
+      "lengthMm": 100,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-e6c80fad8bd161a5"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 4,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 150,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-90e970cfdd6f2000"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 4,
+      "widthsMm": [
+        200
+      ],
+      "lengthMm": 100,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-f89e904e77ed5c3c"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 5,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 150,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-177296c3522d7c0f"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 5,
+      "widthsMm": [
+        200
+      ],
+      "lengthMm": 100,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-a64c766c63a0f94f"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 6,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 150,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-7ca67875983c9806"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 6,
+      "widthsMm": [
+        200
+      ],
+      "lengthMm": 100,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-1c8779ad54e14dda"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 7,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 150,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-9431cfcba3ed1d6b"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 7,
+      "widthsMm": [
+        200
+      ],
+      "lengthMm": 100,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-8286b1dce8f5cca3"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 8,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 150,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-7036474e3078359d"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 8,
+      "widthsMm": [
+        200
+      ],
+      "lengthMm": 100,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-98d3f87b1c70b4d9"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 9,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 150,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-bcbdd74e14c03c86"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 9,
+      "widthsMm": [
+        200
+      ],
+      "lengthMm": 100,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-33e639c8799fa7af"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 10,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 150,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-70d947a8f59da55c"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 10,
+      "widthsMm": [
+        200
+      ],
+      "lengthMm": 100,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-5e65e6f0e20a80d5"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 12,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 150,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-32963157cdabf52f"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 12,
+      "widthsMm": [
+        200
+      ],
+      "lengthMm": 100,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-a21297c085bb137d"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 13,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 150,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-10381fbb8a776cb7"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 13,
+      "widthsMm": [
+        200
+      ],
+      "lengthMm": 100,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-849b1a75d3a8dd0f"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 15,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 150,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-2b5ab965b83cff44"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 15,
+      "widthsMm": [
+        200
+      ],
+      "lengthMm": 100,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-025b7004662241f2"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 18,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 150,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-f241494c8da75b5e"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 18,
+      "widthsMm": [
+        200
+      ],
+      "lengthMm": 100,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-a9b9186ead49eca8"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 20,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 150,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-bdf139939004a6ba"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 20,
+      "widthsMm": [
+        200
+      ],
+      "lengthMm": 100,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-ff5af7e390dfb68d"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 23,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 150,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-29add1bee9e039c1"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 23,
+      "widthsMm": [
+        200
+      ],
+      "lengthMm": 100,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-0ec574846fa3be3e"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 25,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 150,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-6d6e9d66bdbe03c4"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 25,
+      "widthsMm": [
+        200
+      ],
+      "lengthMm": 100,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-7ab1c6a7668cf4c4"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 28,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 150,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-25b3104727579c51"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 28,
+      "widthsMm": [
+        200
+      ],
+      "lengthMm": 100,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-de2586ee00c9677a"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 30,
+      "widthsMm": [
+        60
+      ],
+      "lengthMm": 150,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-f6ed2f35774829e0"
+    },
+    {
+      "sourceId": "ilkang-std11",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "INKD11 열처리·연마 플레이트",
+      "kind": "fixed",
+      "thicknessMm": 30,
+      "widthsMm": [
+        200
+      ],
+      "lengthMm": 100,
+      "autoRecommend": false,
+      "priceReview": true,
+      "heatTreated": true,
+      "exclusionReason": "열처리·연마 완제품: 일반 미열처리 원소재 자동 추천에서 제외",
+      "id": "stock-91f7b3a9211c052b"
+    },
+    {
+      "sourceId": "daesung-s45c-cut",
+      "grades": [
+        "S45C"
+      ],
+      "product": "S45C 대형 후판 주문 절단 참고",
+      "kind": "order-cut",
+      "widthMinMm": 5,
+      "widthMaxMm": 2438,
+      "lengthMinMm": 5,
+      "lengthMaxMm": 6096,
+      "thicknessMinMm": 12,
+      "thicknessMaxMm": 200,
+      "thicknessStepMm": 5,
+      "autoRecommend": false,
+      "quoteReference": true,
+      "confirmationRequired": true,
+      "id": "stock-6e53dc7951c40a8a"
+    },
+    {
+      "sourceId": "wonil-tool-order",
+      "grades": [
+        "STD11",
+        "SKD11"
+      ],
+      "product": "STD11/SKD11 계열 주문 절단 참고",
+      "kind": "order-cut",
+      "widthMinMm": 155,
+      "widthMaxMm": 1010,
+      "lengthMinMm": 5,
+      "lengthMaxMm": 6000,
+      "thicknessMinMm": 17,
+      "thicknessMaxMm": 65,
+      "thicknessStepMm": 1,
+      "autoRecommend": false,
+      "quoteReference": true,
+      "confirmationRequired": true,
+      "id": "stock-77527b9e78c9dd9f"
+    }
+  ]
+}
